@@ -665,6 +665,7 @@
   }
   .footer-cta .sub { color: var(--banner-text-muted); margin-bottom: 32px; }
   .footer-store-row { margin-bottom: 8px; }
+  .footer-cta .news-block { margin-top: 36px; }
 
   .footer-meta {
     margin-top: 56px;
@@ -794,6 +795,18 @@
       <a class="store-btn solid" href="https://my.gamesquire.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Go to web app</a>
     </div>
 
+    <div class="news-block" id="news">
+      <p class="news-lead">Want to hear what's new? Leave your email and I'll write a few times a year, by email or app notification, about new releases and what's new in GameSquire.</p>
+      <form class="waitlist" name="waitlist" method="POST">
+        <p class="hp"><label>Don't fill this out: <input name="_gotcha" /></label></p>
+        <label class="hp" for="email">Email address</label>
+        <input class="email-input" id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+        <button class="btn-gold" type="submit">Keep me posted</button>
+      </form>
+      <p class="toast" id="waitlist-toast">Almost there: check your inbox and tap the link to confirm.</p>
+      <p class="form-note">Never ads. I'll ask you to confirm first. Every email has an unsubscribe link, and if you have a GameSquire account the same choice is the News switch in the app.</p>
+    </div>
+
     <div class="footer-meta">
       <span><a href="https://squirebuilds.com">Built by Squire Builds</a></span>
       <span><a href="/releases">Release log</a></span>
@@ -810,6 +823,7 @@
   </div>
 </div>
 
+<script src="/assets/waitlist.js" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
