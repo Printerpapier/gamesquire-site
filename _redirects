@@ -17,6 +17,9 @@
 # the apple-app-site-association component hands /open/* to the app before this runs; this page is the fallback. Target is
 # open-tally (not open/tally.html) so Cloudflare's extensionless normalisation cannot strip the query, same trap as /u/ above.
 /open/tally    /open-tally    200
+# Same fallback for /stats/tally, the address the January 2027 email uses because every app version can open it on iPhone
+# (the app has no /open route before 1.3.0). Android always lands here and taps Open the app.
+/stats/tally    /open-tally    200
 
 # Short links (gamesquire.app/<source>, /<source>/android, /iphone, /more) are NOT here any more: since 16 Nov 2026
 # they are Pages Functions (functions/<source>/*.js, table in functions/_lib/short-links.js) that forward exactly as
