@@ -436,7 +436,7 @@
   h1.headline {
     font-family: 'Domine', serif;
     font-weight: 700;
-    font-size: clamp(2.1rem, 5.4vw, 3.35rem);
+    font-size: min(8.6vw, clamp(2.1rem, 5.4vw, 3.2rem)); /* sized so the headline stays on two lines from 320px up */
     line-height: 1.12;
     letter-spacing: -0.01em;
     color: var(--banner-text);
