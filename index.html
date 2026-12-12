@@ -52,13 +52,42 @@
     "Import your BoardGameGeek collection, ratings and plays",
     "Ask the Herald rules questions about your games"
   ],
-  "screenshot": "https://gamesquire.app/assets/shelf-preview.jpg",
+  "image": "https://gamesquire.app/assets/gamesquire-logo.png",
+  "screenshot": [
+    "https://gamesquire.app/assets/gamesquire-pick-tonights-game-by-mood.jpg",
+    "https://gamesquire.app/assets/gamesquire-match-shelf-with-friend.jpg",
+    "https://gamesquire.app/assets/gamesquire-shared-household-shelf.jpg",
+    "https://gamesquire.app/assets/gamesquire-log-board-game-plays-scores.jpg",
+    "https://gamesquire.app/assets/gamesquire-board-game-rules-answer.jpg",
+    "https://gamesquire.app/assets/gamesquire-head-to-head-play-stats.jpg"
+  ],
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
   "publisher": {
+    "@type": "Organization",
+    "name": "Squire Builds",
+    "url": "https://squirebuilds.com/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "GameSquire",
+  "url": "https://gamesquire.app/",
+  "logo": "https://gamesquire.app/assets/gamesquire-logo.png",
+  "image": "https://gamesquire.app/assets/gamesquire-logo.png",
+  "sameAs": [
+    "https://apps.apple.com/app/id6804383196",
+    "https://play.google.com/store/apps/details?id=com.squirebuilds.tabletracker",
+    "https://x.com/SquireBuilds"
+  ],
+  "parentOrganization": {
     "@type": "Organization",
     "name": "Squire Builds",
     "url": "https://squirebuilds.com/"
@@ -611,6 +640,38 @@
     margin: 0;
   }
 
+  .shots-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .shots-nav { display: flex; gap: 8px; margin-bottom: 14px; }
+  .shots-nav button, .shot-box button {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
+  }
+  .shots-nav button:disabled { opacity: 0.35; cursor: default; }
+  .shots {
+    display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    margin: 0 -24px; padding: 6px 24px 18px; scroll-padding: 0 24px;
+  }
+  .shots::-webkit-scrollbar { display: none; }
+  .shot { flex: 0 0 min(230px, 62vw); margin: 0; scroll-snap-align: start; }
+  .shot-open {
+    display: block; padding: 7px; border-radius: 26px; cursor: zoom-in;
+    background: linear-gradient(180deg, var(--wood-header), var(--wood-deep));
+    box-shadow: 0 14px 28px -16px rgba(28, 20, 12, 0.55), 0 0 0 1px rgba(201, 150, 44, 0.28);
+  }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 19px; }
+  .shot figcaption { margin-top: 14px; font-size: 0.9rem; line-height: 1.5; color: var(--ink-secondary); }
+  .shot figcaption strong { display: block; font-family: 'Domine', serif; font-size: 1rem; color: var(--ink); margin-bottom: 2px; }
+
+  .shot-box { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: rgba(16, 11, 6, 0.94); color: #f2ead9; }
+  .shot-box::backdrop { background: transparent; }
+  .shot-stage { position: absolute; inset: 0 0 64px; overflow: auto; display: flex; touch-action: pan-x pan-y pinch-zoom; }
+  .shot-stage img { margin: auto; display: block; height: calc(100% - 24px); width: auto; max-width: 94vw; object-fit: contain; border-radius: 20px; cursor: zoom-in; }
+  .shot-stage.zoomed img { height: auto; width: min(780px, 190vw); max-width: none; cursor: zoom-out; }
+  .shot-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 16px; }
+  .shot-bar p { margin: 0; min-width: 0; flex: 0 1 300px; text-align: center; font-size: 0.95rem; line-height: 1.3; white-space: pre-line; }
+  .shot-box button { flex: none; background: #3a2a18; color: #f2ead9; border-color: rgba(242, 234, 217, 0.25); }
+  .shot-box .shot-close { position: absolute; top: 14px; right: 14px; z-index: 1; }
+
   .why-panel {
     background: var(--banner-bg);
     border: 1px solid rgba(201, 150, 44, 0.2);
@@ -900,6 +961,47 @@
   </div>
 </section>
 
+<section id="screens">
+  <div class="wrap">
+    <div class="shots-head">
+      <div>
+        <p class="kicker">See it in action</p>
+        <h2 class="section-title">A look inside the GameSquire app</h2>
+      </div>
+      <div class="shots-nav">
+        <button type="button" data-shots="prev" aria-label="Previous screens">&#8249;</button>
+        <button type="button" data-shots="next" aria-label="More screens">&#8250;</button>
+      </div>
+    </div>
+    <div class="shots" tabindex="0" role="region" aria-label="Screens from the GameSquire app">
+      <figure class="shot">
+        <a class="shot-open" href="/assets/gamesquire-pick-tonights-game-by-mood.jpg" data-caption="Pick tonight's game by mood"><img src="/assets/gamesquire-pick-tonights-game-by-mood.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="GameSquire app: My Shelf filtered by mood and 3 players, with the six moods above a grid of board games." /></a>
+        <figcaption><strong>Pick tonight's game by mood</strong> Six moods, plus player count, play time and difficulty.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-open" href="/assets/gamesquire-match-shelf-with-friend.jpg" data-caption="Match your shelf with a friend's"><img src="/assets/gamesquire-match-shelf-with-friend.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="GameSquire app: a friend's board game shelf with the games you both own marked with a check." /></a>
+        <figcaption><strong>Match your shelf with a friend's</strong> See at once which games you both own.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-open" href="/assets/gamesquire-shared-household-shelf.jpg" data-caption="Share one shelf at home"><img src="/assets/gamesquire-shared-household-shelf.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="GameSquire app: a household with two members and their shared shelf of 52 board games." /></a>
+        <figcaption><strong>Share one shelf at home</strong> Up to 5 people, one shared collection.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-open" href="/assets/gamesquire-log-board-game-plays-scores.jpg" data-caption="Log every play with scores"><img src="/assets/gamesquire-log-board-game-plays-scores.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="GameSquire app: logging a board game play with scores for four players and the winner starred." /></a>
+        <figcaption><strong>Log every play with scores</strong> Type them in or snap the score sheet.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-open" href="/assets/gamesquire-board-game-rules-answer.jpg" data-caption="Ask the Herald about the rules"><img src="/assets/gamesquire-board-game-rules-answer.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="GameSquire app: the Herald answers a rules question about Azul and names the rulebook page." /></a>
+        <figcaption><strong>Ask the Herald about the rules</strong> Answers come with the rulebook page.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-open" href="/assets/gamesquire-head-to-head-play-stats.jpg" data-caption="Know your record against friends"><img src="/assets/gamesquire-head-to-head-play-stats.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="GameSquire app: head-to-head record against a friend with wins and best scores for each board game." /></a>
+        <figcaption><strong>Know your record against friends</strong> Wins and best scores, game by game.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="tight">
   <div class="wrap">
     <div class="why-panel">
@@ -984,6 +1086,7 @@
 </div>
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/screens.js" defer></script>
 <script src="/assets/waitlist.js" defer></script>
 </body>
 </html>

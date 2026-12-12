@@ -31,3 +31,13 @@ iPhone, iPad, Android and the web, all with one account. Free to download.
 - Release log: https://gamesquire.app/releases
 - Privacy policy: https://gamesquire.app/privacy
 - Publisher: Squire Builds, https://squirebuilds.com
+
+## Logo and screenshots
+
+- Logo: https://gamesquire.app/assets/gamesquire-logo.png
+- Pick tonight's game by mood: https://gamesquire.app/assets/gamesquire-pick-tonights-game-by-mood.jpg
+- Match your shelf with a friend's: https://gamesquire.app/assets/gamesquire-match-shelf-with-friend.jpg
+- Share one shelf at home: https://gamesquire.app/assets/gamesquire-shared-household-shelf.jpg
+- Log every play with scores: https://gamesquire.app/assets/gamesquire-log-board-game-plays-scores.jpg
+- Ask the Herald about the rules: https://gamesquire.app/assets/gamesquire-board-game-rules-answer.jpg
+- Know your record against friends: https://gamesquire.app/assets/gamesquire-head-to-head-play-stats.jpg

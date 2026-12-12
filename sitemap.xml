@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://gamesquire.app/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://gamesquire.app/assets/gamesquire-logo.png</image:loc></image:image>
+    <image:image><image:loc>https://gamesquire.app/assets/gamesquire-pick-tonights-game-by-mood.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gamesquire.app/assets/gamesquire-match-shelf-with-friend.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gamesquire.app/assets/gamesquire-shared-household-shelf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gamesquire.app/assets/gamesquire-log-board-game-plays-scores.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gamesquire.app/assets/gamesquire-board-game-rules-answer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gamesquire.app/assets/gamesquire-head-to-head-play-stats.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gamesquire.app/releases</loc>
