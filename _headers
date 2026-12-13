@@ -21,6 +21,12 @@
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
 
+# /how-to-play-<game> pages show the game's BoardGameGeek box picture (hotlinked, never copied to this site), so their
+# CSP, and only theirs, also allows images from cf.geekdo-images.com. Everything else is the site-wide line above.
+/how-to-play-*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://cf.geekdo-images.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://e.gamesquire.app; connect-src 'self' https://e.gamesquire.app https://kmuvpaphebpkiueiumzw.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
 # The *.pages.dev copies of this site are a full duplicate of the custom domain.
 # Cloudflare noindexes preview deployments on its own but NOT the production
 # alias, so name both here. Host-scoped rules use Cloudflare's ':placeholder'
