@@ -59,5 +59,11 @@
     return;
   }
 
+  // Google Play hands this referrer to the app on first launch, so the app can credit the inviter even though the
+  // install breaks the link. match[1] is the app's own username shape, safe in a query value.
+  document.querySelectorAll('a[href^="https://play.google.com/"]').forEach(function (link) {
+    if (link.href.indexOf('utm_term') === -1) link.href += '%26utm_term%3D' + encodeURIComponent(match[1]);
+  });
+
   document.title = handle + ' invited you to GameSquire';
 })();
