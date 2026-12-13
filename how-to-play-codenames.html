@@ -684,9 +684,9 @@
   .bgg-credit a { color: var(--banner-text); font-weight: 600; text-underline-offset: 3px; }
   .bgg-chip { display: inline-flex; background: #fffaf0; border-radius: 8px; padding: 5px 8px; }
   .bgg-chip img { display: block; width: 112px; height: auto; }
-  .game-pic { float: right; width: 150px; height: auto; max-height: 190px; object-fit: contain; border-radius: 8px; margin: 4px 0 12px 20px; box-shadow: var(--shadow); }
+  .game-pic { float: right; width: auto; max-width: 150px; height: auto; max-height: 190px; border-radius: 8px; margin: 4px 0 12px 20px; box-shadow: var(--shadow); }
   .prose::after { content: ''; display: block; clear: both; }
-  @media (max-width: 520px) { .game-pic { width: 96px; max-height: 120px; margin-left: 14px; } }
+  @media (max-width: 520px) { .game-pic { max-width: 96px; max-height: 120px; margin-left: 14px; } }
   .game-box { background: var(--surface); border: 1px solid var(--gold); border-radius: 16px; padding: 26px 24px; max-width: 64ch; box-shadow: var(--shadow); }
   .game-box h2 { font-family: 'Domine', serif; font-size: 1.3rem; margin: 0 0 10px; color: var(--ink); text-wrap: balance; }
   .game-box p { color: var(--ink-secondary); line-height: 1.65; margin: 0 0 18px; }
