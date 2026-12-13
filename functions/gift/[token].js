@@ -17,8 +17,8 @@
 
 const API = 'https://kmuvpaphebpkiueiumzw.supabase.co/functions/v1/gift-list?t=';
 const TOKEN_SHAPE = /^[0-9a-f]{64}$/;
-// The app's 12 drawn avatars (assets/avatars/<key>.png). Only these keys are ever put in a path.
-const AVATAR_KEYS = new Set(['meeple', 'die', 'card', 'hourglass', 'pawn', 'hex', 'rulebook', 'target', 'knight', 'shield', 'castle', 'crown']);
+// The app's 13 drawn avatars (assets/avatars/<key>.png). Only these keys are ever put in a path.
+const AVATAR_KEYS = new Set(['meeple', 'die', 'card', 'hourglass', 'pawn', 'hex', 'rulebook', 'target', 'knight', 'shield', 'castle', 'crown', 'cheers']);
 const AFFILIATE_LABEL = 'Affiliate link: GameSquire may earn a commission if you buy.';
 
 const esc = (s) =>
