@@ -34,6 +34,9 @@ iPhone, iPad, Android and the web, all with one account. Free to download.
 - Web app: https://my.gamesquire.app
 - Website: https://gamesquire.app
 - Guides: https://gamesquire.app/guides
+- GameSquire compared with BG Stats: https://gamesquire.app/bg-stats-alternative
+- Board game collection apps compared: https://gamesquire.app/best-board-game-collection-apps
+- Apps for a BoardGameGeek collection: https://gamesquire.app/boardgamegeek-collection-app
 - Release log: https://gamesquire.app/releases
 - Privacy policy: https://gamesquire.app/privacy
 - Publisher: Squire Builds, https://squirebuilds.com
