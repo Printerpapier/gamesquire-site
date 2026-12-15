@@ -807,6 +807,21 @@
   .compare thead th { font-family: 'Domine', serif; color: var(--ink); font-size: 0.9rem; background: var(--surface); }
   .compare tbody th { color: var(--ink); font-weight: 700; }
   .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .table-note { font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 24px; }
+  .prose h3 { font-family: 'Domine', serif; font-size: 1.08rem; margin: 22px 0 8px; color: var(--ink); }
+  .prose ol { padding-left: 1.3em; margin: 0 0 16px; }
+  .prose .faq-list { margin-top: 8px; }
+
+  .table-wrap { width: min(872px, calc(100vw - 48px)); overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+  .compare { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.92rem; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); line-height: 1.5; color: var(--ink-secondary); }
+  .compare thead th { font-family: 'Domine', serif; color: var(--ink); font-size: 0.9rem; background: var(--surface); }
+  .compare tbody th { color: var(--ink); font-weight: 700; }
+  .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .table-note { font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 24px; }
   .prose h3 { font-family: 'Domine', serif; font-size: 1.08rem; margin: 22px 0 8px; color: var(--ink); }
   .prose ol { padding-left: 1.3em; margin: 0 0 16px; }
@@ -839,7 +854,7 @@
       <div class="prose">
         <p><strong>There is no single best board game collection app, because the apps are good at different jobs.</strong> BG Stats is known for statistics and score sheets, the BoardGameGeek app is the official companion to the BoardGameGeek site, Board Game Shelf and My Board Game Collection are built around tracking your copies, and GameSquire is built around picking tonight's game. One note up front: GameSquire is our app, so it is in the table, and we have listed the apps alphabetically so it does not get the top spot.</p>
 <!-- Competitor facts checked 15 December 2026 from each app's own page or store listing:
-  BG Stats: https://www.bgstatsapp.com/ and https://apps.apple.com/us/app/id892542000 (listing: "Full automatic syncing with your BoardGameGeek (BGG) collection."; "Import existing plays from BoardGameGeek (BGG), Yucata and Board Game Arena (BGA)"; "Works offline, can sync with BoardGameGeek."; "Use over 2800 game-specific tailor-made score sheets"; "English and 16 more"; listed as a paid app with In-App Purchases (Power Expansion, BG Stats Cloud sync subscription); own site shows App Store and Google Play badges and lists Power Expansion, Challenges, Cloud sync add-ons).
+  BG Stats (the App Store listing at id892542000 is titled "Board Game Stats"): https://www.bgstatsapp.com/ and https://apps.apple.com/us/app/id892542000 (listing: "Full automatic syncing with your BoardGameGeek (BGG) collection."; "Import existing plays from BoardGameGeek (BGG), Yucata and Board Game Arena (BGA)"; "Works offline, can sync with BoardGameGeek."; "Use over 2800 game-specific tailor-made score sheets"; "English and 16 more"; listed as a paid app with In-App Purchases (Power Expansion, BG Stats Cloud sync subscription); own site shows App Store and Google Play badges and lists Power Expansion, Challenges, Cloud sync add-ons).
   BoardGameGeek app: https://apps.apple.com/us/app/id1559701270 (publisher BoardGameGeek, LLC; "official app"; free with in-app purchases for ad removal; release notes mention play logging; sign in with a free BGG account).
   Board Game Shelf (Saku Studio, "Game Shelf" in its description): https://apps.apple.com/us/app/id6469036106 ("importing your BGG collection" in free features; Pro adds "Import your play history from BoardGameGeek"; "Free · In-App Purchases"; play logging with players, scores, winners).
   My Board Game Collection (Tommy Uytterhaegen): https://apps.apple.com/app/id1453019253 ("Free" with In-App Purchases, a Premium Upgrade removes ads; "Log your play sessions"; version history mentions "Big improvements to BoardGameGeek import"; import details not described).
@@ -847,8 +862,9 @@
   Android availability could not be read from the developers' own pages for the BGG app, Board Game Shelf or My Board Game Collection, so no platform column. -->
 
         <h2>Board game collection apps compared</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-label="Comparison of five board game collection apps" tabindex="0">
           <table class="compare">
+            <caption class="sr-only">Five board game collection apps compared</caption>
             <thead>
               <tr><th scope="col">App</th><th scope="col">Cost</th><th scope="col">Link to BoardGameGeek</th><th scope="col">Play logging</th><th scope="col">Best for</th></tr>
             </thead>
@@ -857,7 +873,7 @@
               <tr><th scope="row">BoardGameGeek (the official app)</th><td>Free, with in-app purchases to remove ads</td><td>It is BoardGameGeek itself, so you sign in with your BoardGameGeek account</td><td>Yes, its release notes mention play logging</td><td>Reading BoardGameGeek reviews and forums on your phone</td></tr>
               <tr><th scope="row">Board Game Shelf (by Saku Studio)</th><td>Free, with in-app purchases for a Pro upgrade</td><td>Imports your collection for free. Importing your play history needs Pro</td><td>Yes, with players, scores and winners</td><td>Tracking the details of each copy</td></tr>
               <tr><th scope="row">GameSquire (our app)</th><td>Free, with an optional Knight membership</td><td>Imports your public collection, wishlist, ratings and plays. One way only, nothing is written back</td><td>Yes, with scores, head-to-head records and history</td><td>Picking tonight's game with friends or your household</td></tr>
-              <tr><th scope="row">My Board Game Collection</th><td>Free, with an in-app purchase that removes ads</td><td>Has a BoardGameGeek import, but its listing does not describe what it covers</td><td>Yes, what, when and where you played</td><td>Filtering a collection and sharing it between devices</td></tr>
+              <tr><th scope="row">My Board Game Collection</th><td>Free, with an in-app purchase that removes ads</td><td>Has a BoardGameGeek import, but its listing does not describe what it covers</td><td>Yes, it logs play sessions</td><td>Filtering a collection and sharing it between devices</td></tr>
             </tbody>
           </table>
         </div>
@@ -871,7 +887,7 @@
         <h3>BoardGameGeek, the official app</h3>
         <p>The official companion to the BoardGameGeek site, with its reviews, ratings, forums and play-aids. Your collection lives on the site, and you reach it with your BoardGameGeek account.</p>
         <h3>Board Game Shelf</h3>
-        <p>Tracks multiple copies with edition, language and condition, supports custom lists and filters and adds challenges and stats. Importing your collection from BoardGameGeek is free and importing plays needs its Pro upgrade.</p>
+        <p>Tracks multiple copies with edition, language and condition, supports custom lists and filters and adds challenges. Importing your collection from BoardGameGeek is free and importing plays needs its Pro upgrade.</p>
         <h3>GameSquire</h3>
         <p>Keeps your shelf and wishlist and logs plays with scores. It matches your shelf with a friend's, shares one household shelf between up to 5 people and filters by mood to pick tonight's game. The core app is free with no ads. It imports from <a href="/boardgamegeek-import">BoardGameGeek</a> one way.</p>
         <h3>My Board Game Collection</h3>
@@ -917,7 +933,7 @@
       <h2 class="section-title">Keep reading</h2>
       <ul class="related">
         <li><a href="/bg-stats-alternative">BG Stats alternative: GameSquire vs BG Stats &rarr;</a></li>
-        <li><a href="/boardgamegeek-collection-app">The best app for your BoardGameGeek collection &rarr;</a></li>
+        <li><a href="/boardgamegeek-collection-app">Which app should you use with your BoardGameGeek collection? &rarr;</a></li>
         <li><a href="/guides/how-to-organize-your-board-game-collection">How to Organize Your Board Game Collection So You Actually Play It &rarr;</a></li>
         <li><a href="/guides">All GameSquire guides &rarr;</a></li>
       </ul>
