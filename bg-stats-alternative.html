@@ -807,6 +807,21 @@
   .compare thead th { font-family: 'Domine', serif; color: var(--ink); font-size: 0.9rem; background: var(--surface); }
   .compare tbody th { color: var(--ink); font-weight: 700; }
   .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .table-note { font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 24px; }
+  .prose h3 { font-family: 'Domine', serif; font-size: 1.08rem; margin: 22px 0 8px; color: var(--ink); }
+  .prose ol { padding-left: 1.3em; margin: 0 0 16px; }
+  .prose .faq-list { margin-top: 8px; }
+
+  .table-wrap { width: min(872px, calc(100vw - 48px)); overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+  .compare { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.92rem; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); line-height: 1.5; color: var(--ink-secondary); }
+  .compare thead th { font-family: 'Domine', serif; color: var(--ink); font-size: 0.9rem; background: var(--surface); }
+  .compare tbody th { color: var(--ink); font-weight: 700; }
+  .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .table-note { font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 24px; }
   .prose h3 { font-family: 'Domine', serif; font-size: 1.08rem; margin: 22px 0 8px; color: var(--ink); }
   .prose ol { padding-left: 1.3em; margin: 0 0 16px; }
@@ -839,7 +854,7 @@
       <div class="prose">
         <p><strong>If you are looking for a BG Stats alternative, GameSquire suits you if you care most about choosing tonight's game, sharing a shelf with friends or your household and play logging. Stay on BG Stats if you rely on its library of over 2,800 score sheets, its statistics or logging with no connection.</strong> This page is written by the makers of GameSquire, so we have tried to be fair to both.</p>
 <!-- Competitor facts checked 15 December 2026 from each app's own page or store listing:
-  BG Stats: https://www.bgstatsapp.com/ and https://apps.apple.com/us/app/id892542000 (listing: "Full automatic syncing with your BoardGameGeek (BGG) collection."; "Import existing plays from BoardGameGeek (BGG), Yucata and Board Game Arena (BGA)"; "Works offline, can sync with BoardGameGeek."; "Use over 2800 game-specific tailor-made score sheets"; "English and 16 more"; listed as a paid app with In-App Purchases (Power Expansion, BG Stats Cloud sync subscription); own site shows App Store and Google Play badges and lists Power Expansion, Challenges, Cloud sync add-ons).
+  BG Stats (the App Store listing at id892542000 is titled "Board Game Stats"): https://www.bgstatsapp.com/ and https://apps.apple.com/us/app/id892542000 (listing: "Full automatic syncing with your BoardGameGeek (BGG) collection."; "Import existing plays from BoardGameGeek (BGG), Yucata and Board Game Arena (BGA)"; "Works offline, can sync with BoardGameGeek."; "Use over 2800 game-specific tailor-made score sheets"; "English and 16 more"; listed as a paid app with In-App Purchases (Power Expansion, BG Stats Cloud sync subscription); own site shows App Store and Google Play badges and lists Power Expansion, Challenges, Cloud sync add-ons).
   BoardGameGeek app: https://apps.apple.com/us/app/id1559701270 (publisher BoardGameGeek, LLC; "official app"; free with in-app purchases for ad removal; release notes mention play logging; sign in with a free BGG account).
   Board Game Shelf (Saku Studio, "Game Shelf" in its description): https://apps.apple.com/us/app/id6469036106 ("importing your BGG collection" in free features; Pro adds "Import your play history from BoardGameGeek"; "Free · In-App Purchases"; play logging with players, scores, winners).
   My Board Game Collection (Tommy Uytterhaegen): https://apps.apple.com/app/id1453019253 ("Free" with In-App Purchases, a Premium Upgrade removes ads; "Log your play sessions"; version history mentions "Big improvements to BoardGameGeek import"; import details not described).
@@ -847,7 +862,7 @@
   Android availability could not be read from the developers' own pages for the BGG app, Board Game Shelf or My Board Game Collection, so no platform column. -->
 
         <h2>What BG Stats does well</h2>
-        <p>BG Stats is a long-standing play logger, and its own store listing shows what it offers:</p>
+        <p>BG Stats is a play logger, and its own store listing shows what it offers:</p>
         <ul>
           <li><strong>Game-specific score sheets.</strong> Its listing mentions thousands of tailor-made score sheets and a math keyboard for adding up scores on the fly.</li>
           <li><strong>Works offline.</strong> The listing says it works offline and can sync with BoardGameGeek.</li>
@@ -917,7 +932,7 @@
       <h2 class="section-title">Keep reading</h2>
       <ul class="related">
         <li><a href="/best-board-game-collection-apps">Best board game collection apps: an honest comparison &rarr;</a></li>
-        <li><a href="/boardgamegeek-collection-app">The best app for your BoardGameGeek collection &rarr;</a></li>
+        <li><a href="/boardgamegeek-collection-app">Which app should you use with your BoardGameGeek collection? &rarr;</a></li>
         <li><a href="/boardgamegeek-import">Import your BoardGameGeek collection into GameSquire &rarr;</a></li>
         <li><a href="/board-game-play-log">Log your board game plays &rarr;</a></li>
         <li><a href="/guides">All GameSquire guides &rarr;</a></li>

@@ -799,6 +799,21 @@
   .compare thead th { font-family: 'Domine', serif; color: var(--ink); font-size: 0.9rem; background: var(--surface); }
   .compare tbody th { color: var(--ink); font-weight: 700; }
   .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .table-note { font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 24px; }
+  .prose h3 { font-family: 'Domine', serif; font-size: 1.08rem; margin: 22px 0 8px; color: var(--ink); }
+  .prose ol { padding-left: 1.3em; margin: 0 0 16px; }
+  .prose .faq-list { margin-top: 8px; }
+
+  .table-wrap { width: min(872px, calc(100vw - 48px)); overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+  .compare { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.92rem; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); line-height: 1.5; color: var(--ink-secondary); }
+  .compare thead th { font-family: 'Domine', serif; color: var(--ink); font-size: 0.9rem; background: var(--surface); }
+  .compare tbody th { color: var(--ink); font-weight: 700; }
+  .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .table-note { font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 24px; }
   .prose h3 { font-family: 'Domine', serif; font-size: 1.08rem; margin: 22px 0 8px; color: var(--ink); }
   .prose ol { padding-left: 1.3em; margin: 0 0 16px; }
@@ -831,7 +846,7 @@
       <div class="prose">
         <p><strong>If you keep your collection on BoardGameGeek (BGG), the best phone app depends on what you want to do with it.</strong> BG Stats is built for syncing and detailed play stats. The official BoardGameGeek app is the simplest way to stay on the site you already use. GameSquire, which is our app, reads your collection from BoardGameGeek and is built for choosing what to play with friends or your household.</p>
 <!-- Competitor facts checked 15 December 2026 from each app's own page or store listing:
-  BG Stats: https://www.bgstatsapp.com/ and https://apps.apple.com/us/app/id892542000 (listing: "Full automatic syncing with your BoardGameGeek (BGG) collection."; "Import existing plays from BoardGameGeek (BGG), Yucata and Board Game Arena (BGA)"; "Works offline, can sync with BoardGameGeek."; "Use over 2800 game-specific tailor-made score sheets"; "English and 16 more"; listed as a paid app with In-App Purchases (Power Expansion, BG Stats Cloud sync subscription); own site shows App Store and Google Play badges and lists Power Expansion, Challenges, Cloud sync add-ons).
+  BG Stats (the App Store listing at id892542000 is titled "Board Game Stats"): https://www.bgstatsapp.com/ and https://apps.apple.com/us/app/id892542000 (listing: "Full automatic syncing with your BoardGameGeek (BGG) collection."; "Import existing plays from BoardGameGeek (BGG), Yucata and Board Game Arena (BGA)"; "Works offline, can sync with BoardGameGeek."; "Use over 2800 game-specific tailor-made score sheets"; "English and 16 more"; listed as a paid app with In-App Purchases (Power Expansion, BG Stats Cloud sync subscription); own site shows App Store and Google Play badges and lists Power Expansion, Challenges, Cloud sync add-ons).
   BoardGameGeek app: https://apps.apple.com/us/app/id1559701270 (publisher BoardGameGeek, LLC; "official app"; free with in-app purchases for ad removal; release notes mention play logging; sign in with a free BGG account).
   Board Game Shelf (Saku Studio, "Game Shelf" in its description): https://apps.apple.com/us/app/id6469036106 ("importing your BGG collection" in free features; Pro adds "Import your play history from BoardGameGeek"; "Free · In-App Purchases"; play logging with players, scores, winners).
   My Board Game Collection (Tommy Uytterhaegen): https://apps.apple.com/app/id1453019253 ("Free" with In-App Purchases, a Premium Upgrade removes ads; "Log your play sessions"; version history mentions "Big improvements to BoardGameGeek import"; import details not described).
@@ -843,13 +858,14 @@
           <li><strong>Import or sync.</strong> An import copies your collection once (and again if you run it again). A sync keeps it up to date. Check which the app does.</li>
           <li><strong>Your plays, not only your games.</strong> Some apps bring the collection for free and keep the play history behind an upgrade.</li>
           <li><strong>Which way the data flows.</strong> Does the app only read from BoardGameGeek, or does it write back?</li>
-          <li><strong>A public collection.</strong> Apps that read from outside BoardGameGeek need your collection to be public.</li>
+          <li><strong>A public collection.</strong> GameSquire can only read a public collection. Check what each other app requires.</li>
           <li><strong>What you want to do next.</strong> Browse, log plays, see stats or pick a game for tonight.</li>
         </ul>
 
         <h2>How the apps handle a BoardGameGeek collection</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-label="How five apps handle a BoardGameGeek collection" tabindex="0">
           <table class="compare">
+            <caption class="sr-only">How five apps handle a BoardGameGeek collection</caption>
             <thead>
               <tr><th scope="col">App</th><th scope="col">Your BoardGameGeek collection</th><th scope="col">Your BoardGameGeek plays</th><th scope="col">What it costs</th></tr>
             </thead>
@@ -873,7 +889,7 @@
         <h2>Which should you pick?</h2>
         <ul>
           <li><strong>You want automatic sync and detailed statistics.</strong> BG Stats.</li>
-          <li><strong>You want to read and post on BoardGameGeek.</strong> The official app.</li>
+          <li><strong>You want to read BoardGameGeek on your phone.</strong> The official app.</li>
           <li><strong>You want to pick games for tonight and share a shelf.</strong> GameSquire.</li>
         </ul>
 
