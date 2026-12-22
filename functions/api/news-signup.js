@@ -4,12 +4,13 @@
 // Abuse: the honeypot field answers "ok" and sends nothing. Every other request needs a fresh Cloudflare Turnstile
 // token (checked with Cloudflare, for this hostname and action), and then passes the limits in D1 (binding NEWS_DB,
 // migrations/0001_news_sends.sql), counted over any 24 hours:
-//   - 30 confirmation emails in total,
+//   - 30 emails in total,
 //   - 3 sign-ups per visitor (IPv4 address, or IPv6 /64),
 //   - 1 email per address.
 // The total and visitor limits answer 429 whatever the address is. A second sign-up for the same address answers "ok"
 // like the first and uses up a visitor slot like the first, and the email is sent after the answer has gone, so neither
 // the answer nor its timing tells whether an address is known. A failed send is only logged.
+// An address that is already on the list gets an email saying so, without a link. The page says the same to everyone.
 // Only keyed hashes are stored. Anything missing (a value, the database, its table) means 503 and no email.
 
 import { cleanEmail, hmac, makeToken, resend } from '../_lib/news.js';
@@ -100,14 +101,50 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return reply({ error: 'not configured' }, 503);
   }
   if (!row) return reply({ error: 'limit' }, 429);
-  if (row.sent) waitUntil(sendConfirmation(env, email, now, row.id));
+  if (row.sent) waitUntil(sendEmail(env, email, now, row.id));
   return reply({ ok: true });
 }
 
-async function sendConfirmation({ RESEND_API_KEY, NEWS_SIGNUP_SECRET, NEWS_DB }, email, now, rowId) {
+// Subscribed and in the News segment. When Resend cannot tell, the answer is no: the usual confirmation email is always safe.
+async function onList(key, segmentId, email) {
+  const path = `/contacts/${encodeURIComponent(email)}`;
   try {
-    const token = await makeToken(NEWS_SIGNUP_SECRET, email, now);
-    const link = `${SITE}/api/news-confirm?t=${token}`;
+    const contact = await resend(key, 'GET', path);
+    if (!contact.ok || (await contact.json()).unsubscribed !== false) return false;
+    const segments = await resend(key, 'GET', `${path}/segments?limit=100`);
+    return segments.ok && (await segments.json()).data.some((s) => s.id === segmentId);
+  } catch {
+    return false;
+  }
+}
+
+const ALREADY = {
+  subject: 'You are already on the GameSquire news list',
+  text:
+    'Someone, hopefully you, just signed up for GameSquire news with this address. You are already on the list, so you are all set.\n\n' +
+    'We write a few times a year, by email or app notification, about new releases and what is new in GameSquire. Never ads. ' +
+    'Every news email has an unsubscribe link.\n\n' +
+    'If this was not you, ignore this email: nothing has changed.\n\n' +
+    'Vincent, GameSquire',
+};
+
+async function confirmation(secret, email, now) {
+  const link = `${SITE}/api/news-confirm?t=${await makeToken(secret, email, now)}`;
+  return {
+    subject: 'Confirm: GameSquire news',
+    text:
+      'Someone, hopefully you, asked to hear GameSquire news at this address.\n\n' +
+      'Open this link and press the button to confirm. We will write a few times a year, by email or app notification, about new releases and what is new in ' +
+      `GameSquire. Never ads.\n\n${link}\n\n` +
+      'The link works for 7 days. If you did not ask, ignore this email and you will not hear from us again.\n\n' +
+      'Vincent, GameSquire',
+  };
+}
+
+async function sendEmail({ RESEND_API_KEY, RESEND_NEWS_SEGMENT_ID, NEWS_SIGNUP_SECRET, NEWS_DB }, email, now, rowId) {
+  try {
+    const known = await onList(RESEND_API_KEY, RESEND_NEWS_SEGMENT_ID, email);
+    const message = known ? ALREADY : await confirmation(NEWS_SIGNUP_SECRET, email, now);
     const res = await resend(
       RESEND_API_KEY,
       'POST',
@@ -115,13 +152,7 @@ async function sendConfirmation({ RESEND_API_KEY, NEWS_SIGNUP_SECRET, NEWS_DB },
       {
         from: 'GameSquire <support@squirebuilds.com>',
         to: email,
-        subject: 'Confirm: GameSquire news',
-        text:
-          'Someone, hopefully you, asked to hear GameSquire news at this address.\n\n' +
-          'Open this link and press the button to confirm. We will write a few times a year, by email or app notification, about new releases and what is new in ' +
-          `GameSquire. Never ads.\n\n${link}\n\n` +
-          'The link works for 7 days. If you did not ask, ignore this email and you will not hear from us again.\n\n' +
-          'Vincent, GameSquire',
+        ...message,
       },
       // The same key on the helper's retry, so a server error cannot turn one sign-up into two emails.
       { 'Idempotency-Key': `news-signup/${crypto.randomUUID()}` },

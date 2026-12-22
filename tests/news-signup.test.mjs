@@ -21,7 +21,7 @@ function d1(db) {
 }
 
 let mails = [];
-let verify, resendStatus, db, env;
+let verify, resendStatus, contact, segments, lastMail, db, env;
 const human = { success: true, hostname: 'gamesquire.app', action: 'news' };
 const spent = new Set();
 
@@ -32,8 +32,14 @@ globalThis.fetch = async (url, init) => {
     spent.add(token);
     return Response.json(verify);
   }
+  if (init.method === 'GET') {
+    const reply = String(url).includes('/segments') ? segments : contact;
+    if (reply === 'down') throw new TypeError('network');
+    return reply ? Response.json(reply) : new Response('{}', { status: 404 });
+  }
   assert.equal(String(url), 'https://api.resend.com/emails');
-  if (resendStatus < 300) mails.push(JSON.parse(init.body).to);
+  lastMail = JSON.parse(init.body);
+  if (resendStatus < 300) mails.push(lastMail.to);
   return new Response('{}', { status: resendStatus });
 };
 console.log = () => {};
@@ -44,6 +50,7 @@ function reset() {
   mails = [];
   verify = human;
   resendStatus = 200;
+  contact = segments = null;
   spent.clear();
   env = { RESEND_API_KEY: 'k', NEWS_SIGNUP_SECRET: 's', RESEND_NEWS_SEGMENT_ID: 'seg', TURNSTILE_SECRET_KEY: 't', NEWS_DB: d1(db) };
 }
@@ -164,6 +171,27 @@ const tests = {
     assert.equal(await post('a@example.com'), OK);
     assert.equal(await post('a+2@example.com'), OK);
     assert.deepEqual(mails, ['a@example.com']);
+  },
+  async 'already on the list: same answer, an email saying so, without a link'() {
+    contact = { unsubscribed: false };
+    segments = { data: [{ id: 'other' }, { id: 'seg' }] };
+    assert.equal(await post('a@example.com'), OK);
+    assert.equal(await post('a@example.com'), OK);
+    assert.deepEqual(mails, ['a@example.com']);
+    assert.match(lastMail.subject, /already on/);
+    assert.ok(!lastMail.text.includes('news-confirm'));
+  },
+  async 'unsubscribed, on another list or unknown: the usual confirmation'() {
+    const seg = { data: [{ id: 'seg' }] };
+    for (const [c, s] of [[{ unsubscribed: true }, seg], [{ unsubscribed: false }, { data: [{ id: 'other' }] }], [null, null], ['down', seg], [{ unsubscribed: false }, 'down'], [{ unsubscribed: false }, {}]]) {
+      reset();
+      contact = c;
+      segments = s;
+      assert.equal(await post('a@example.com'), OK);
+      assert.match(lastMail.subject, /^Confirm/);
+      assert.ok(lastMail.text.includes('/api/news-confirm?t='));
+      assert.equal(mails.length, 1);
+    }
   },
   async 'the answer does not wait for the email'() {
     let release;

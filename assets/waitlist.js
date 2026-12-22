@@ -9,7 +9,7 @@
 var TURNSTILE_SITE_KEY = '0x4AAAAAAG8TJxBL3fHX8v1b';
 
 var MESSAGES = {
-  sent: 'Almost there: check your inbox and tap the link to confirm. No email after 10 minutes? Look in spam or try again later.',
+  sent: 'Almost there: check your inbox and tap the link to confirm. Already on the list? Then you are all set. No email after 10 minutes? Look in spam or try again later.',
   wait: 'One moment, checking that you are human. If a box appears, tick it.',
   check: 'We could not check that you are human. Please try again.',
   limit: 'No more sign-ups today. Please try again tomorrow.',
