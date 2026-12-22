@@ -22,6 +22,7 @@ const DAY = 86400000;
 const TOTAL_PER_DAY = 30;
 const PER_VISITOR_PER_DAY = 3;
 const KEEP_DAYS = 2;
+const LOOKUP_MS = 5000;
 const HOSTNAME = 'gamesquire.app';
 const ACTION = 'news';
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -108,10 +109,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
 // Subscribed and in the News segment. When Resend cannot tell, the answer is no: the usual confirmation email is always safe.
 async function onList(key, segmentId, email) {
   const path = `/contacts/${encodeURIComponent(email)}`;
+  // Both lookups together: a hanging one must leave time to send the email before the background work is cut off.
+  const signal = AbortSignal.timeout(LOOKUP_MS);
   try {
-    const contact = await resend(key, 'GET', path);
+    const contact = await resend(key, 'GET', path, undefined, {}, signal);
     if (!contact.ok || (await contact.json()).unsubscribed !== false) return false;
-    const segments = await resend(key, 'GET', `${path}/segments?limit=100`);
+    const segments = await resend(key, 'GET', `${path}/segments?limit=100`, undefined, {}, signal);
     return segments.ok && (await segments.json()).data.some((s) => s.id === segmentId);
   } catch {
     return false;

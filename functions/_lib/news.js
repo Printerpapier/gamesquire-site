@@ -71,12 +71,13 @@ export function cleanEmail(value) {
 }
 
 // One retry after a second on a rate limit or a server error.
-export async function resend(key, method, path, body, headers = {}) {
+export async function resend(key, method, path, body, headers = {}, signal) {
   const send = () =>
     fetch(`${RESEND}${path}`, {
       method,
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...headers },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      ...(signal ? { signal } : {}),
     });
   const first = await send();
   if (first.status !== 429 && first.status < 500) return first;

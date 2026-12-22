@@ -34,6 +34,9 @@ globalThis.fetch = async (url, init) => {
   }
   if (init.method === 'GET') {
     const reply = String(url).includes('/segments') ? segments : contact;
+    if (reply === 'hangs') {
+      return new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason)));
+    }
     if (reply === 'down') throw new TypeError('network');
     return reply ? Response.json(reply) : new Response('{}', { status: 404 });
   }
@@ -183,7 +186,7 @@ const tests = {
   },
   async 'unsubscribed, on another list or unknown: the usual confirmation'() {
     const seg = { data: [{ id: 'seg' }] };
-    for (const [c, s] of [[{ unsubscribed: true }, seg], [{ unsubscribed: false }, { data: [{ id: 'other' }] }], [null, null], ['down', seg], [{ unsubscribed: false }, 'down'], [{ unsubscribed: false }, {}]]) {
+    for (const [c, s] of [[{ unsubscribed: true }, seg], [{ unsubscribed: false }, { data: [{ id: 'other' }] }], [null, null], ['down', seg], ['hangs', seg], [{ unsubscribed: false }, 'hangs'], [{ unsubscribed: false }, 'down'], [{ unsubscribed: false }, {}]]) {
       reset();
       contact = c;
       segments = s;
@@ -208,6 +211,8 @@ const tests = {
   },
 };
 
+// AbortSignal.timeout does not keep Node running by itself.
+const awake = setInterval(() => {}, 1000);
 let failed = 0;
 for (const [name, run] of Object.entries(tests)) {
   reset();
