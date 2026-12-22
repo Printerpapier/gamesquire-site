@@ -108,6 +108,9 @@ header{background:var(--hdr);border-bottom:1px solid var(--hdr-border);padding:1
 .wordmark{font-family:'Domine',serif;font-weight:700;font-size:1.15rem;color:var(--hdr-text);text-decoration:none}
 .wordmark::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--gold);margin-right:9px;transform:translateY(-1px)}
 .theme-toggle{width:36px;height:36px;border-radius:10px;border:1px solid rgba(242,234,217,.25);background:rgba(242,234,217,.08);color:var(--hdr-text);font-size:15px;cursor:pointer}
+.theme-toggle svg{display:block;margin:0 auto;width:16px;height:16px}
+.theme-toggle .icon-moon,:root[data-theme="dark"] .theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:block}
 .theme-toggle:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 main{padding:32px 0 48px}
 .who{display:flex;align-items:center;gap:14px;margin-bottom:6px}
@@ -160,7 +163,7 @@ function page({ title, ogTitle, ogDescription, body }) {
 <style>${STYLE}</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="wordmark" href="/">GameSquire</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">&#127769;</button></div></header>
+<header><div class="wrap nav"><a class="wordmark" href="/">GameSquire</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button></div></header>
 <main><div class="wrap">
 ${body}
 </div></main>

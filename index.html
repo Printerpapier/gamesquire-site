@@ -148,7 +148,7 @@
       "name": "How is GameSquire different from BG Stats, Board Game Shelf or BoardGameGeek?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each one is good at its own job. BoardGameGeek is the hobby's encyclopedia and community, BG Stats is known for detailed play statistics and Board Game Shelf keeps a tidy list of what you own. GameSquire brings the everyday parts together around game night. Keep your collection and log every play, with your wins, head-to-head records and play history counted for you. Match your shelf with a friend's to see what you can play together, share one shelf with up to 5 people in your household and pick tonight's game by mood, player count and playing time. Ask the Herald when a rule is unclear. The core app is free with no ads, ever. Moving over is easy: your BoardGameGeek collection and plays come across in one step. Coming from BG Stats? Bring your plays straight in from a BG Stats backup."
+        "text": "Each one is good at its own job. BoardGameGeek is the hobby's encyclopedia and community and BG Stats is known for detailed play statistics and score sheets. Board Game Shelf, for iPhone and iPad, records the details of every copy you own and suggests games from your shelf. GameSquire brings the everyday parts together around game night. Keep your collection and log every play, with your wins, head-to-head records and play history counted for you. Match your shelf with a friend's to see what you can play together, share one shelf with up to 5 people in your household and pick tonight's game by mood, player count and playing time. Ask the Herald when a rule is unclear. The core app is free with no ads, ever. Moving over is easy: your BoardGameGeek collection and plays come across in one step. Coming from BG Stats? Bring your plays straight in from a BG Stats backup. Want the details? We compare five apps side by side."
       }
     },
     {
@@ -358,6 +358,13 @@
     align-items: center;
     justify-content: center;
     transition: background 0.15s ease;
+  }
+  .theme-toggle svg { display: block; width: 16px; height: 16px; }
+  .theme-toggle .icon-moon, :root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
   }
   .theme-toggle:hover { filter: brightness(0.96); }
   .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -821,11 +828,15 @@
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
+    align-items: center;
+    gap: 0 10px;
     font-size: 0.8rem;
     color: var(--banner-text-faint);
   }
   .footer-meta a { text-decoration: underline; text-underline-offset: 2px; }
+  .footer-meta a { display: inline-block; padding: 13px 0; }
+  .footer-meta .company-details { margin-top: 10px; }
+  .footer-meta .company-details a { margin: -13px 0; }
 
   .toast {
     display: none;
@@ -848,7 +859,7 @@
         <a class="btn-beta" href="https://my.gamesquire.app" target="_blank" rel="noopener">Go to web app</a>
         <a class="nav-icon" href="https://play.google.com/store/apps/details?id=com.squirebuilds.tabletracker" target="_blank" rel="noopener" aria-label="Get it on Google Play" title="Get it on Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zM13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zM13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg></a>
         <a class="nav-icon" href="https://apps.apple.com/app/id6804383196" target="_blank" rel="noopener" aria-label="Get it on the App Store" title="Get it on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35-4.68-4.83-3.99-12.19 1.31-12.46 1.35.07 2.29.74 3.08.8.94-.14 1.84-.83 3.14-.72 1.6.13 2.81.78 3.61 1.96-3.16 1.93-2.65 5.9.6 7.19-.62 1.63-1.42 3.24-2.36 3.23zM12.03 7.25c-.15-2.23 1.66-4.09 3.74-4.25.29 2.31-2.12 4.25-3.74 4.25z"/></svg></a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">🌙</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
       </div>
     </div>
 
@@ -904,7 +915,7 @@
     <p class="kicker">What it does</p>
     <h2 class="section-title">What should we play tonight? GameSquire answers that.</h2>
     <p class="section-lede">
-      Not just a catalogue of what you own. Add your friends and your household and the
+      Not just a list of what you own. Add your friends and your household and the
       question changes from "what do I have" to "what can we actually play right now."
       Already tracking on BoardGameGeek? Bring your collection, ratings and plays over in one step.
     </p>
@@ -946,7 +957,7 @@
         <p class="feature-body">
           Stats show your win rate, how much of your shelf you have played, your top games and your record
           against each friend. Insights, Challenges and a shareable Year's Tally turn a year at the table
-          into something you can look back on. The Knight subscription opens the deeper Insights.
+          into something you can look back on. Knight membership opens the deeper Insights.
         </p>
       </div>
 
@@ -956,7 +967,7 @@
           Stuck on a rule mid-game? The Herald, the rules assistant, reads the game's rulebook from the
           GameSquire library, for the edition and expansions you play with. It answers with the page it found
           the rule on and tells you when the rulebook does not cover it. Squire (the free plan) includes 5
-          questions a month. The Knight subscription gives your household more. No rulebook yet? Tap Find it for me.
+          questions a month. Knight membership gives your household more. No rulebook yet? Tap Find it for me.
         </p>
       </div>
 
@@ -964,7 +975,7 @@
         <h3 class="feature-title">Learn to play, step by step</h3>
         <p class="feature-body">
           Guides to setting up and playing a game, written from its rulebook with page references.
-          They are ready for the most-owned games. With the Knight subscription you can ask for
+          They are ready for the most-owned games. With Knight membership you can ask for
           any other game and usually get it within a day.
         </p>
       </div>
@@ -1055,11 +1066,11 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">What does it cost?</p>
-        <p class="faq-a">The core app is free to use, forever, with no ads, ever: your shelf, play log, friends, collection matching and up to 5 people sharing one household shelf. Everyone also gets 5 Herald rules questions a month, plus 5 box scans and 5 score photos to try. Optional Knight membership adds deeper Insights, Challenge progress bars and your own yearly target, the full Year's Tally, places and cost tracking, score sheets and colour themes, plus Learn to play guides, more rules questions for the Herald and more box scans and score photos, for people who want the extra toolkit around game night. Knight membership is €3.99 a month or €29.99 a year ($3.99 or $29.99 in the US), and one membership covers your whole household. Prices in your local currency are shown in the app.</p>
+        <p class="faq-a">The core app is free to use, forever, with no ads, ever: your shelf, play log, friends, collection matching and up to 5 people sharing one household shelf. Everyone also gets 5 Herald rules questions a month, plus 5 box scans and 5 score photos to try. Optional Knight membership adds deeper Insights, Challenge progress bars and your own yearly target, the full Year's Tally, the Places and cost overview, score sheets and color themes, plus Learn to play guides, more rules questions for the Herald and more box scans and score photos, for people who want the extra toolkit around game night. Knight membership is €3.99 a month or €29.99 a year ($3.99 or $29.99 in the US), and one membership covers your whole household. Prices in your local currency are shown in the app.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">How can I support GameSquire?</p>
-        <p class="faq-a">The best support is by using it and sharing it with your group. Feedback helps a ton as well, send it from Help &amp; feedback on your Profile or to <a href="mailto:support@squirebuilds.com">support@squirebuilds.com</a>. And if you'd like to, you can leave a one-off tip on the <a href="/support">support page</a>. Tips are voluntary and don't unlock anything.</p>
+        <p class="faq-a">The best support is to use it and share it with your group. Feedback helps a ton as well, send it from Help &amp; feedback on your Profile or to <a href="mailto:support@squirebuilds.com">support@squirebuilds.com</a>. And if you'd like to, you can leave a one-off tip on the <a href="/support">support page</a>. Tips are voluntary and don't unlock anything.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">What platforms is GameSquire on?</p>
@@ -1071,7 +1082,7 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">How is GameSquire different from BG Stats, Board Game Shelf or BoardGameGeek?</p>
-        <p class="faq-a">Each one is good at its own job. BoardGameGeek is the hobby's encyclopedia and community, BG Stats is known for detailed play statistics and Board Game Shelf keeps a tidy list of what you own. GameSquire brings the everyday parts together around game night. Keep your collection and log every play, with your wins, head-to-head records and play history counted for you. Match your shelf with a friend's to see what you can play together, share one shelf with up to 5 people in your household and pick tonight's game by mood, player count and playing time. Ask the Herald when a rule is unclear. The core app is free with no ads, ever. Moving over is easy: your BoardGameGeek collection and plays come across in one step. Coming from BG Stats? Bring your plays straight in from a BG Stats backup.</p>
+        <p class="faq-a">Each one is good at its own job. BoardGameGeek is the hobby's encyclopedia and community and BG Stats is known for detailed play statistics and score sheets. Board Game Shelf, for iPhone and iPad, records the details of every copy you own and suggests games from your shelf. GameSquire brings the everyday parts together around game night. Keep your collection and log every play, with your wins, head-to-head records and play history counted for you. Match your shelf with a friend's to see what you can play together, share one shelf with up to 5 people in your household and pick tonight's game by mood, player count and playing time. Ask the Herald when a rule is unclear. The core app is free with no ads, ever. Moving over is easy: your BoardGameGeek collection and plays come across in one step. Coming from BG Stats? Bring your plays straight in from a BG Stats backup. Want the details? We <a href="/best-board-game-collection-apps">compare five apps</a> side by side.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Is my data private?</p>

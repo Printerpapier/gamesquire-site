@@ -2,34 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Why You Should Track Your Board Game Plays (And How to Start) | GameSquire</title>
+<title>Why Track Your Board Game Plays, and How | GameSquire</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="A play log turns a pile of games into a history worth looking back on, and makes your next purchase a lot easier to justify." />
+<meta name="description" content="A play log shows which games you really play. That helps you decide what to keep, what to sell and what to buy next." />
 <link rel="canonical" href="https://gamesquire.app/guides/why-track-your-board-game-plays">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GameSquire">
 <meta property="og:url" content="https://gamesquire.app/guides/why-track-your-board-game-plays">
-<meta property="og:title" content="Why You Should Track Your Board Game Plays (And How to Start)">
-<meta property="og:description" content="A play log turns a pile of games into a history worth looking back on, and makes your next purchase a lot easier to justify.">
+<meta property="og:title" content="Why Track Your Board Game Plays, and How">
+<meta property="og:description" content="A play log shows which games you really play. That helps you decide what to keep, what to sell and what to buy next.">
 <meta property="og:image" content="https://gamesquire.app/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GameSquire: find the mood, pick tonight's game. A phone showing a board game shelf filtered by mood.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://gamesquire.app/assets/og-image.jpg">
-<meta name="twitter:title" content="Why You Should Track Your Board Game Plays (And How to Start)">
-<meta name="twitter:description" content="A play log turns a pile of games into a history worth looking back on, and makes your next purchase a lot easier to justify.">
+<meta name="twitter:title" content="Why Track Your Board Game Plays, and How">
+<meta name="twitter:description" content="A play log shows which games you really play. That helps you decide what to keep, what to sell and what to buy next.">
 
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Why You Should Track Your Board Game Plays (And How to Start)",
-    "description": "A play log turns a pile of games into a history worth looking back on, and makes your next purchase a lot easier to justify.",
+    "headline": "Why Track Your Board Game Plays, and How",
+    "description": "A play log shows which games you really play. That helps you decide what to keep, what to sell and what to buy next.",
     "image": "https://gamesquire.app/assets/og-image.jpg",
     "datePublished": "2026-08-23",
-    "dateModified": "2026-11-08",
+    "dateModified": "2026-12-22",
     "author": { "@type": "Organization", "name": "Squire Builds", "url": "https://squirebuilds.com/" },
     "publisher": { "@type": "Organization", "name": "Squire Builds", "url": "https://squirebuilds.com/" },
     "mainEntityOfPage": "https://gamesquire.app/guides/why-track-your-board-game-plays"
@@ -42,7 +42,7 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "GameSquire", "item": "https://gamesquire.app/" },
       { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://gamesquire.app/guides" },
-      { "@type": "ListItem", "position": 3, "name": "Why You Should Track Your Board Game Plays (And How to Start)", "item": "https://gamesquire.app/guides/why-track-your-board-game-plays" }
+      { "@type": "ListItem", "position": 3, "name": "Why Track Your Board Game Plays, and How", "item": "https://gamesquire.app/guides/why-track-your-board-game-plays" }
     ]
   }
   </script>
@@ -235,6 +235,13 @@
     align-items: center;
     justify-content: center;
     transition: background 0.15s ease;
+  }
+  .theme-toggle svg { display: block; width: 16px; height: 16px; }
+  .theme-toggle .icon-moon, :root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
   }
   .theme-toggle:hover { filter: brightness(0.96); }
   .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -660,11 +667,15 @@
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
+    align-items: center;
+    gap: 0 10px;
     font-size: 0.8rem;
     color: var(--banner-text-faint);
   }
   .footer-meta a { text-decoration: underline; text-underline-offset: 2px; }
+  .footer-meta a { display: inline-block; padding: 13px 0; }
+  .footer-meta .company-details { margin-top: 10px; }
+  .footer-meta .company-details a { margin: -13px 0; }
 
   .toast {
     display: none;
@@ -714,14 +725,14 @@
       <a class="wordmark" href="/">GameSquire</a>
       <div class="nav-right">
         <a class="btn-beta" href="https://my.gamesquire.app" target="_blank" rel="noopener">Go to web app</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">🌙</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
       </div>
     </div>
     <p class="crumb"><a href="/">GameSquire</a> / <a href="/guides">Guides</a></p>
     <p class="eyebrow">GameSquire guide</p>
-    <h1 class="headline">Why You Should Track Your Board Game Plays (And How to Start)</h1>
-    <p class="sub">A play log turns a pile of games into a history worth looking back on, and makes your next purchase a lot easier to justify.</p>
-    <p class="meta">Published August 23, 2026 &middot; 5 min read</p>
+    <h1 class="headline">Why Track Your Board Game Plays, and How</h1>
+    <p class="sub">A play log shows which games you really play. That helps you decide what to keep, what to sell and what to buy next.</p>
+    <p class="meta">Published August 23, 2026 &middot; Updated December 22, 2026 &middot; 2 min read</p>
   </div>
 </div>
 
@@ -729,29 +740,23 @@
   <section>
     <div class="wrap">
       <div class="prose">
-        <p>Ask a serious board gamer how many times they've played their favorite game and most can only guess. "A lot" isn't a satisfying answer to a question that mattered enough to ask. Play logging fixes this, and it turns out to be worth more than just settling arguments about who's won the most.</p>
-        
-        <h2>It tells you what's actually worth owning</h2>
-        <p>Collections grow faster than they get evaluated. A game bought two years ago and played twice sits on the shelf next to one played thirty times, and without a log, they look identical: two boxes, same amount of dust. A play count makes the gap visible, and it's the single most useful piece of information for deciding what to sell, what to keep, and what's actually worth buying more of in the same style.</p>
-        
-        <h2>It settles the "we never play that anymore" feeling</h2>
-        <p>Memory is a bad judge of frequency. A game you loved eight months ago can feel like it's still in regular rotation when it's actually been sitting untouched since spring. A log replaces that vague feeling with an actual answer, and it's often surprising in both directions, games you assumed were forgotten turn out to get played often, and games you assumed were current haven't hit the table in months.</p>
-        
-        <h2>It builds a history worth having</h2>
-        <p>Beyond the practical case, a play log is just a nice thing to have later. Who won, who played, roughly how the game went, these details fade fast without something written down. A year from now, "we played Wingspan eleven times this year and you won it exactly once" is a better story than no story at all.</p>
-        
-        <h2>It makes stats fun instead of just informative</h2>
-        <p>Once plays are logged, patterns show up on their own: your most-played game, your longest win streak, how your group's tastes shifted over a season. None of this requires effort beyond the initial logging, it's just what falls out of data you were already collecting for practical reasons.</p>
-        
-        <h2>How to actually start</h2>
-        <p>The habit that survives is the low-friction one: log a play right after the game ends, while the table's still out, not three days later trying to remember who won. GameSquire's Log a Play is built for exactly that moment, a quick entry linked to the game already on your shelf, with stats building up automatically from there. You don't need to log your entire collection's history on day one. Start with tonight's game, and let the log grow from here.</p>
-        
-        <h2>What's actually worth recording</h2>
-        <p>It's tempting to log everything: exact scores, notable turns, side comments from the table. Most of that fades in value fast and adds friction to a habit that needs to stay quick. The details worth keeping are the ones that answer a question you'll actually ask later: who played, who won, and roughly how it went. Anything beyond that is a nice-to-have, not a requirement, and requiring too much detail is exactly what makes a play log stop happening after the third game.</p>
-        
-        <h2>Comparing notes with the people you play with</h2>
-        <p>A play log gets more interesting once it's not just yours. Comparing stats with a regular game group, who's actually won the most, whose games get played together most often, turns a personal record into something the whole table has a stake in. It's a small thing, but it's often what keeps the habit going past the first few weeks, when the novelty of logging on its own has worn off.</p>
-        <p>Ready to start? Here is <a href="/board-game-play-log">how logging a play works in GameSquire</a>, including scores, friends and the play timer.</p>
+        <p>How often have you played your favorite game? Most people can only guess. A play log gives you the number, and it helps you decide what to keep and what to play next.</p>
+
+        <h2>It shows which games get played</h2>
+        <p>A game you played twice and a game you played thirty times look the same on the shelf. The play count tells them apart. Look at it before you sell a game or buy another one like it.</p>
+
+        <h2>It corrects your memory</h2>
+        <p>A game you loved in spring can feel like a regular when nobody has touched it since. The log has the date of the last play. The answer is often a surprise.</p>
+
+        <h2>It is nice to look back on</h2>
+        <p>A year later nobody remembers who won. "We played Wingspan eleven times and you won once" is a better story than a guess. With a regular group it gets better still, because everyone wants to know who wins the most.</p>
+
+        <h2>What to write down</h2>
+        <p>Keep it small: the game, the date, who played and who won. Scores are nice to have. The more you ask of yourself, the sooner you stop.</p>
+
+        <h2>How to start</h2>
+        <p>Log the next game you play, right after it ends and while the table is still full. Three days later you will not remember the scores. Do not try to fill in the past first.</p>
+        <p>In GameSquire you open Log a Play, pick the game and add the players. You only log the play. The app does the counting. Here is <a href="/board-game-play-log">how logging a play works</a>, including scores, friends and the play timer. Your plays are on BoardGameGeek already? <a href="/boardgamegeek-import">Import them</a> and go on from there.</p>
       </div>
     </div>
   </section>

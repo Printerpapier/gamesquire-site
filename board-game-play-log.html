@@ -256,6 +256,13 @@
     justify-content: center;
     transition: background 0.15s ease;
   }
+  .theme-toggle svg { display: block; width: 16px; height: 16px; }
+  .theme-toggle .icon-moon, :root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
+  }
   .theme-toggle:hover { filter: brightness(0.96); }
   .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
@@ -672,11 +679,15 @@
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
+    align-items: center;
+    gap: 0 10px;
     font-size: 0.8rem;
     color: var(--banner-text-faint);
   }
   .footer-meta a { text-decoration: underline; text-underline-offset: 2px; }
+  .footer-meta a { display: inline-block; padding: 13px 0; }
+  .footer-meta .company-details { margin-top: 10px; }
+  .footer-meta .company-details a { margin: -13px 0; }
 
   .toast {
     display: none;
@@ -703,7 +714,7 @@
   .plain-list li strong { color: var(--ink); }
   .body-text { max-width: 64ch; color: var(--ink-secondary); font-size: 0.98rem; line-height: 1.7; margin: 0 0 14px; }
   .related { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
-  .related a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--gold); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  .related a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 12px; border: 1px solid var(--gold); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
   .related a:hover { background: var(--gold); color: var(--on-gold); }
   .related a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .page-hero .store-row { margin-bottom: 14px; }
@@ -719,7 +730,7 @@
       <a class="wordmark" href="/">GameSquire</a>
       <div class="nav-right">
         <a class="btn-beta" href="https://my.gamesquire.app" target="_blank" rel="noopener">Go to web app</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">🌙</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
       </div>
     </div>
     <p class="eyebrow">Board game play log app</p>
@@ -740,7 +751,7 @@
       <h2 class="section-title">How logging a play works</h2>
       <ol class="steps">
         <li><strong>Pick the game</strong>Open Log a Play and choose a game from your shelf or search for it. You can also start from the game's own page.</li>
-        <li><strong>Add the players and scores</strong>Enter a score for each player and the highest score gets the winner's star. Ties are easy, and co-op and solo games are covered too. Prefer not to type? Take a photo of the score sheet (5 to try for free), check the names and numbers, and the photo is not kept.</li>
+        <li><strong>Add the players and scores</strong>Enter a score for each player and the winner gets the star, also in games where the lowest score wins. Not right? Tap the star to change it. Ties are easy, and co-op and solo games are covered too. Prefer not to type? Take a photo of the score sheet (5 to try for free), check the names and numbers, and the photo is not kept.</li>
         <li><strong>Add what you want to remember</strong>Set the date and length, note any expansions you played with, and say where you played. The place and any notes are private to you.</li>
         <li><strong>Tag the friends who were there</strong>A tagged friend can accept or reject the play. Once they accept, it shows in their stats as if they had logged it themselves, and later changes show in both logs.</li>
         <li><strong>Save it, or log another round</strong>After saving, log the next round with the same game, date and players already filled in.</li>
@@ -760,7 +771,7 @@
       <h2 class="section-title">Board game stats and win rate</h2>
       <p class="body-text">Stats shows your win rate, how much of your shelf you have actually played, your top five games, your co-op and solo record, your weekly streak and plays per month. Open a friend's profile to see your head-to-head record, and a game's page shows your record on that game. A People you play with list shows everyone from your plays and who won.</p><ul class="plain-list">
         <li><strong>Free:</strong> logging, scores, the basic stats above, your own challenges and a shareable Year's Tally card.</li>
-        <li><strong>Knight membership</strong> (€3.99 a month or €29.99 a year, one membership covers your household): deeper Insights, score sheets with your own categories, progress bars on challenges, the fuller Year's Tally and household and group stats.</li>
+        <li><strong>Knight membership</strong> (optional, one membership covers your household): deeper Insights, score sheets with your own categories, progress bars on challenges, the fuller Year's Tally and household and group stats.</li>
       </ul>
     </div>
   </section>
