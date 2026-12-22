@@ -86,7 +86,7 @@ d1('--file migrations/0001_news_sends.sql');
 
 if (process.argv.includes('--serve')) {
   await start(PASS);
-  console.log(`serving ${base} (Ctrl+C to stop), site copy ${site}`);
+  console.log(`serving ${base} (Ctrl+C to stop), pid ${process.pid}, site copy ${site}`);
 } else {
   try {
     await start(PASS);
