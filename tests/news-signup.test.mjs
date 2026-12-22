@@ -55,7 +55,9 @@ async function post(email, { ip = '192.0.2.1', token = `token-${++n}`, gotcha } 
   if (token !== null) body.set('cf-turnstile-response', token);
   if (gotcha) body.set('_gotcha', gotcha);
   const request = new Request('https://gamesquire.app/api/news-signup', { method: 'POST', body, headers: { 'CF-Connecting-IP': ip } });
-  const res = await onRequestPost({ request, env });
+  const background = [];
+  const res = await onRequestPost({ request, env, waitUntil: (p) => background.push(p) });
+  await Promise.all(background);
   return `${res.status} ${await res.text()}`;
 }
 const OK = '200 {"ok":true}';
@@ -144,18 +146,37 @@ const tests = {
     assert.equal((await post('a@example.com')).slice(0, 3), '503');
     assert.equal(mails.length, 0);
   },
-  async 'refused by Resend (4xx): the slot is given back'() {
-    resendStatus = 422;
-    assert.equal(await post('a@example.com'), '502 {"error":"send"}');
-    assert.equal(rows().length, 0);
+  async 'a failed send keeps the slot counted and frees the address'() {
+    for (const status of [422, 500]) {
+      reset();
+      resendStatus = status;
+      assert.equal(await post('a@example.com'), OK);
+      resendStatus = 200;
+      assert.equal(await post('a@example.com'), OK);
+      assert.equal(mails.length, 1);
+      assert.equal(rows().filter((r) => r.sent).length, 2);
+    }
   },
-  async 'Resend server error: slot stays counted, address can try again'() {
-    resendStatus = 500;
-    assert.equal(await post('a@example.com'), '502 {"error":"send"}');
-    resendStatus = 200;
+  async 'spellings of one address cannot get round one email a day'() {
+    for (const bad of ['x<a@example.com>', 'a@example.com.', 'a@example..com', 'a@example.com,b', 'a.@example.com']) {
+      assert.equal(await post(bad), '400 {"error":"email"}', bad);
+    }
     assert.equal(await post('a@example.com'), OK);
-    assert.equal(mails.length, 1);
-    assert.equal(rows().filter((r) => r.sent).length, 2);
+    assert.equal(await post('a+2@example.com'), OK);
+    assert.deepEqual(mails, ['a@example.com']);
+  },
+  async 'the answer does not wait for the email'() {
+    let release;
+    const real = globalThis.fetch;
+    globalThis.fetch = (url, init) => (String(url).includes('resend') ? new Promise((r) => (release = r)) : real(url, init));
+    const body = new FormData();
+    body.set('email', 'a@example.com');
+    body.set('cf-turnstile-response', 'slow');
+    const request = new Request('https://gamesquire.app/api/news-signup', { method: 'POST', body });
+    const res = await onRequestPost({ request, env, waitUntil: () => {} });
+    assert.equal(res.status, 200);
+    globalThis.fetch = real;
+    release?.(new Response('{}'));
   },
 };
 

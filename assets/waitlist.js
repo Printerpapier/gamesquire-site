@@ -24,6 +24,7 @@ function setUpNewsForm(form) {
   var token = '';
   var waiting = false;
   var sending = false;
+  var broken = false;
 
   toast.setAttribute('role', 'status');
 
@@ -42,7 +43,7 @@ function setUpNewsForm(form) {
     var box = document.createElement('div');
     box.style.flexBasis = '100%';
     form.appendChild(box);
-    widget = window.turnstile.render(box, {
+    var options = {
       sitekey: TURNSTILE_SITE_KEY,
       action: 'news',
       theme: document.documentElement.getAttribute('data-theme') || 'auto',
@@ -60,9 +61,17 @@ function setUpNewsForm(form) {
         token = '';
       },
       'error-callback': function () {
+        broken = true;
         fail('check');
       },
-    });
+    };
+    try {
+      widget = window.turnstile.render(box, options);
+    } catch (e) {
+      box.remove();
+      loading = false;
+      fail('check');
+    }
   }
 
   function load() {
@@ -112,6 +121,11 @@ function setUpNewsForm(form) {
     if (configured && !token) {
       waiting = true;
       say('wait');
+      // Some widget errors are not retried by Turnstile itself: try again, which reports again if it still fails.
+      if (broken && widget !== null) {
+        broken = false;
+        window.turnstile.reset(widget);
+      }
       load();
       return;
     }

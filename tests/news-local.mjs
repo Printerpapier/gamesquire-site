@@ -23,13 +23,13 @@ cpSync(root, site, { recursive: true, filter: (p) => !/[\\/](\.git|\.wrangler|no
 function patch(file, from, to) {
   const path = join(site, file);
   const text = readFileSync(path, 'utf8');
-  assert.ok(text.includes(from), `${file}: ${from}`);
+  assert.ok(text.search(from) >= 0, `${file}: ${from}`);
   writeFileSync(path, text.replace(from, to));
 }
 patch('functions/_lib/news.js', "'https://api.resend.com'", `'http://127.0.0.1:${STUB}'`);
 patch('functions/api/news-signup.js', "const HOSTNAME = 'gamesquire.app';", "const HOSTNAME = 'example.com';");
 patch('functions/api/news-signup.js', ' && result.action === ACTION', '');
-patch('assets/waitlist.js', 'PASTE_TURNSTILE_SITE_KEY_HERE', '1x00000000000000000000AA');
+patch('assets/waitlist.js', /var TURNSTILE_SITE_KEY = '[^']*';/, "var TURNSTILE_SITE_KEY = '1x00000000000000000000AA';");
 
 function config(withDb) {
   const db = withDb ? '\n[[d1_databases]]\nbinding = "NEWS_DB"\ndatabase_name = "news"\ndatabase_id = "local-news"\n' : '';
@@ -76,6 +76,8 @@ async function post(email, ip, token = 'XXXX.DUMMY.TOKEN.XXXX') {
   return (await fetch(`${base}/api/news-signup`, { method: 'POST', body, headers: { 'CF-Connecting-IP': ip } })).status;
 }
 const clear = () => (d1('--command "DELETE FROM news_sends"'), (mails = []));
+// The email goes out after the answer.
+const sent = async () => (await new Promise((r) => setTimeout(r, 1500)), mails.length);
 const check = (name, actual, expected) => {
   assert.deepEqual(actual, expected, name);
   console.log(`ok   ${name}: ${JSON.stringify(actual)}`);
@@ -91,32 +93,32 @@ if (process.argv.includes('--serve')) {
   try {
     await start(PASS);
     clear();
-    check('normal', [await post('a@example.com', '192.0.2.1'), mails.length], [200, 1]);
-    check('missing token', [await post('b@example.com', '192.0.2.2', null), mails.length], [403, 1]);
-    check('same address twice', [await post('a@example.com', '192.0.2.3'), mails.length], [200, 1]);
+    check('normal', [await post('a@example.com', '192.0.2.1'), await sent()], [200, 1]);
+    check('missing token', [await post('b@example.com', '192.0.2.2', null), await sent()], [403, 1]);
+    check('same address twice', [await post('a@example.com', '192.0.2.3'), await sent()], [200, 1]);
     clear();
     const four = [];
     for (let i = 1; i <= 4; i++) four.push(await post(`v${i}@example.com`, '192.0.2.9'));
-    check('4th from one visitor', [four, mails.length], [[200, 200, 200, 429], 3]);
+    check('4th from one visitor', [four, await sent()], [[200, 200, 200, 429], 3]);
     clear();
     for (let i = 1; i <= 30; i++) await post(`d${i}@example.com`, `203.0.113.${i}`);
-    check('31st of the day', [await post('d31@example.com', '203.0.113.31'), mails.length], [429, 30]);
+    check('31st of the day', [await post('d31@example.com', '203.0.113.31'), await sent()], [429, 30]);
     clear();
     const many = await Promise.all(Array.from({ length: 45 }, (_, i) => post(`p${i}@example.com`, `203.0.113.${i + 1}`)));
-    check('45 in parallel', [many.filter((s) => s === 200).length, many.filter((s) => s === 429).length, mails.length], [30, 15, 30]);
+    check('45 in parallel', [many.filter((s) => s === 200).length, many.filter((s) => s === 429).length, await sent()], [30, 15, 30]);
     clear();
     await Promise.all(Array.from({ length: 10 }, (_, i) => post(`q${i}@example.com`, '192.0.2.50')));
-    check('10 in parallel, one visitor', mails.length, 3);
+    check('10 in parallel, one visitor', await sent(), 3);
     await stop();
     for (const [name, secret] of [['failed token (always fails)', FAIL], ['spent token', SPENT]]) {
       await start(secret);
       clear();
-      check(name, [await post('a@example.com', '192.0.2.1'), mails.length], [403, 0]);
+      check(name, [await post('a@example.com', '192.0.2.1'), await sent()], [403, 0]);
       await stop();
     }
     await start(PASS, false);
     mails = [];
-    check('NEWS_DB missing', [await post('a@example.com', '192.0.2.1'), mails.length], [503, 0]);
+    check('NEWS_DB missing', [await post('a@example.com', '192.0.2.1'), await sent()], [503, 0]);
   } finally {
     await stop().catch(() => {});
     stub.close();

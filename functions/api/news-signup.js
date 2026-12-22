@@ -8,7 +8,8 @@
 //   - 3 sign-ups per visitor (IPv4 address, or IPv6 /64),
 //   - 1 email per address.
 // The total and visitor limits answer 429 whatever the address is. A second sign-up for the same address answers "ok"
-// like the first and uses up a visitor slot like the first, so the answer never tells whether an address is known.
+// like the first and uses up a visitor slot like the first, and the email is sent after the answer has gone, so neither
+// the answer nor its timing tells whether an address is known. A failed send is only logged.
 // Only keyed hashes are stored. Anything missing (a value, the database, its table) means 503 and no email.
 
 import { cleanEmail, hmac, makeToken, resend } from '../_lib/news.js';
@@ -60,7 +61,7 @@ async function isHuman(secret, token, ip) {
   return false;
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const { RESEND_API_KEY, NEWS_SIGNUP_SECRET, RESEND_NEWS_SEGMENT_ID, TURNSTILE_SECRET_KEY, NEWS_DB } = env;
   if (!RESEND_API_KEY || !NEWS_SIGNUP_SECRET || !RESEND_NEWS_SEGMENT_ID || !TURNSTILE_SECRET_KEY || !NEWS_DB) {
     return reply({ error: 'not configured' }, 503);
@@ -81,7 +82,7 @@ export async function onRequestPost({ request, env }) {
   if (!human) return reply({ error: 'check' }, 403);
 
   // "limit|..." can never be the body of a link token (base64url), so a stored hash is never a valid signature.
-  const emailHash = await hmac(NEWS_SIGNUP_SECRET, `limit|email|${email}`);
+  const emailHash = await hmac(NEWS_SIGNUP_SECRET, `limit|email|${email.replace(/\+[^@]*@/, '@')}`);
   const ipHash = await hmac(NEWS_SIGNUP_SECRET, `limit|ip|${visitorNet(ip)}`);
   const now = Date.now();
   let row;
@@ -96,12 +97,14 @@ export async function onRequestPost({ request, env }) {
     return reply({ error: 'not configured' }, 503);
   }
   if (!row) return reply({ error: 'limit' }, 429);
-  if (!row.sent) return reply({ ok: true });
+  if (row.sent) waitUntil(sendConfirmation(env, new URL(request.url).origin, email, now, row.id));
+  return reply({ ok: true });
+}
 
-  const token = await makeToken(NEWS_SIGNUP_SECRET, email, now);
-  const link = `${new URL(request.url).origin}/api/news-confirm?t=${token}`;
-  let status = 0;
+async function sendConfirmation({ RESEND_API_KEY, NEWS_SIGNUP_SECRET, NEWS_DB }, origin, email, now, rowId) {
   try {
+    const token = await makeToken(NEWS_SIGNUP_SECRET, email, now);
+    const link = `${origin}/api/news-confirm?t=${token}`;
     const res = await resend(
       RESEND_API_KEY,
       'POST',
@@ -120,14 +123,11 @@ export async function onRequestPost({ request, env }) {
       // The same key on the helper's retry, so a server error cannot turn one sign-up into two emails.
       { 'Idempotency-Key': `news-signup/${crypto.randomUUID()}` },
     );
-    if (res.ok) return reply({ ok: true });
-    status = res.status;
+    if (res.ok) return;
+    console.log('resend refused', res.status);
   } catch (err) {
     console.log('resend unreachable', err.name);
   }
-  // Refused (4xx): nothing was sent, so give the slot back. Otherwise it may have gone out: the slot stays counted,
-  // and only the address is freed so the person can try again.
-  const undo = status >= 400 && status < 500 ? 'DELETE FROM news_sends WHERE id = ?1' : "UPDATE news_sends SET email_hash = '' WHERE id = ?1";
-  await NEWS_DB.prepare(undo).bind(row.id).run().catch(() => null);
-  return reply({ error: 'send' }, 502);
+  // It may or may not have gone out, so the slot stays counted. Only the address is freed, to allow another try.
+  await NEWS_DB.prepare("UPDATE news_sends SET email_hash = '' WHERE id = ?1").bind(rowId).run().catch(() => null);
 }

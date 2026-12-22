@@ -48,7 +48,8 @@ repo, `docs/news-opt-in.md`. The app's News switch uses the same list, so those 
 
 ## Test (on gamesquire.app itself; preview addresses are refused on purpose)
 
-11. Open https://gamesquire.app, tap the email field: a small Cloudflare box appears under the button. Enter your own
+11. Browsers that visited in the last 4 hours may still hold the old form script: use a private window.
+    Open https://gamesquire.app, tap the email field: a small Cloudflare box appears under the button. Enter your own
     address and press **Keep me posted**. Expect "Almost there" and one email.
 12. Press the link in the email, then **Yes, send me news**. In Resend the address is in `News` with
     `consent_source = gamesquire.app`.
@@ -66,6 +67,7 @@ testing: `DELETE FROM news_sends;` in the D1 Console.
   already in people's inboxes stop working too.
 - **Properly:** in Cloudflare delete the `TURNSTILE_SECRET_KEY` secret and have Claude deploy. The form answers
   "Could not submit" and links already sent still work.
+- Then run `DELETE FROM news_sends;` in the D1 Console: old rows are only removed when someone signs up.
 - Back on: add the deleted value again (step 4 or 5 gives a new one) and deploy.
 
 ## For the privacy page

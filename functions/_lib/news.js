@@ -64,7 +64,10 @@ export async function readToken(secret, token) {
 
 export function cleanEmail(value) {
   const email = String(value ?? '').trim().toLowerCase();
-  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+  // No <>, commas, quotes or stray dots: a mail provider reads "name <a@b.com>" or "a@b.com." as a@b.com, which would
+  // get round the one-email-per-address limit.
+  const plain = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:".]+$/;
+  return email.length <= 254 && plain.test(email) && !email.includes('..') && !email.includes('.@') ? email : null;
 }
 
 // One retry after a second on a rate limit or a server error.
