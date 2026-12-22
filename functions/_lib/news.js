@@ -2,8 +2,9 @@
 // opt-in. Nobody is on the list until they tap the link in the confirmation email. The app's own switch fills the
 // same Resend segment (GameSquire repo, docs/news-opt-in.md, read it before changing this).
 //
-// Pages secrets (Settings, Variables and Secrets, Production): RESEND_API_KEY, RESEND_NEWS_SEGMENT_ID and
-// NEWS_SIGNUP_SECRET (any long random text; it signs the confirmation links).
+// Pages secrets (Settings, Variables and Secrets, Production): RESEND_API_KEY, RESEND_NEWS_SEGMENT_ID,
+// NEWS_SIGNUP_SECRET (any long random text; it signs the confirmation links and keys the limit hashes) and
+// TURNSTILE_SECRET_KEY. Plus the D1 binding NEWS_DB. Switching on and off: docs/news-form-switch-on.md.
 
 export const LINK_DAYS = 7;
 const RESEND = 'https://api.resend.com';
@@ -19,7 +20,7 @@ function fromB64url(text) {
   return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
 }
 
-async function hmac(secret, text) {
+export async function hmac(secret, text) {
   const key = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(secret),
@@ -67,11 +68,11 @@ export function cleanEmail(value) {
 }
 
 // One retry after a second on a rate limit or a server error.
-export async function resend(key, method, path, body) {
+export async function resend(key, method, path, body, headers = {}) {
   const send = () =>
     fetch(`${RESEND}${path}`, {
       method,
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...headers },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
   const first = await send();

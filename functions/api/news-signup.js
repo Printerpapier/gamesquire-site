@@ -1,39 +1,70 @@
 // POST /api/news-signup: the gamesquire.app form. Sends ONE confirmation email with a signed link and adds nobody to
 // anything; /api/news-confirm does that when the link is tapped. Replaced the Formspree 1.0 waitlist on 2026-10-09.
 //
-// Abuse: the honeypot field answers "ok" and sends nothing. The same address gets at most one confirmation email per
-// 10 minutes and one visitor (IP) at most 5, counted only for emails actually sent (Cloudflare's cache, per data
-// centre, so best effort). It always answers ok for a valid address, so the form never reveals whether someone is
-// already on the list.
+// Abuse: the honeypot field answers "ok" and sends nothing. Every other request needs a fresh Cloudflare Turnstile
+// token (checked with Cloudflare, for this hostname and action), and then passes the limits in D1 (binding NEWS_DB,
+// migrations/0001_news_sends.sql), counted over any 24 hours:
+//   - 30 confirmation emails in total,
+//   - 3 sign-ups per visitor (IPv4 address, or IPv6 /64),
+//   - 1 email per address.
+// The total and visitor limits answer 429 whatever the address is. A second sign-up for the same address answers "ok"
+// like the first and uses up a visitor slot like the first, so the answer never tells whether an address is known.
+// Only keyed hashes are stored. Anything missing (a value, the database, its table) means 503 and no email.
 
-import { cleanEmail, makeToken, resend } from '../_lib/news.js';
+import { cleanEmail, hmac, makeToken, resend } from '../_lib/news.js';
 
-const COOLDOWN_SECONDS = 600;
-const PER_VISITOR = 5;
+const DAY = 86400000;
+const TOTAL_PER_DAY = 30;
+const PER_VISITOR_PER_DAY = 3;
+const KEEP_DAYS = 2;
+const HOSTNAME = 'gamesquire.app';
+const ACTION = 'news';
+const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+
+// One statement, so two requests at the same moment cannot both take the last slot.
+const RESERVE = `
+INSERT INTO news_sends (email_hash, ip_hash, created_at, sent)
+SELECT ?1, ?2, ?3, NOT EXISTS (SELECT 1 FROM news_sends WHERE email_hash = ?1 AND sent = 1 AND created_at > ?4)
+WHERE (SELECT COUNT(*) FROM news_sends WHERE sent = 1 AND created_at > ?4) < ${TOTAL_PER_DAY}
+  AND (SELECT COUNT(*) FROM news_sends WHERE ip_hash = ?2 AND created_at > ?4) < ${PER_VISITOR_PER_DAY}
+RETURNING id, sent`;
 
 function reply(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 }
 
-function cooldownEntry(key) {
-  return new Request(`https://news-signup.cooldown/${encodeURIComponent(key)}`);
+// An IPv6 visitor usually holds a whole /64, so count that and not the single address.
+function visitorNet(ip) {
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [head, tail] = ip.split('::');
+  const start = head ? head.split(':') : [];
+  const end = tail ? tail.split(':') : [];
+  const groups = tail === undefined ? start : [...start, ...Array(Math.max(0, 8 - start.length - end.length)).fill('0'), ...end];
+  return groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(':');
 }
 
-async function count(key) {
-  const hit = await caches.default.match(cooldownEntry(key));
-  return hit ? Number(await hit.text()) || 1 : 0;
-}
-
-async function remember(key, value) {
-  await caches.default.put(
-    cooldownEntry(key),
-    new Response(String(value), { headers: { 'Cache-Control': `max-age=${COOLDOWN_SECONDS}` } }),
-  );
+async function isHuman(secret, token, ip) {
+  if (!token || token.length > 2048) return false;
+  try {
+    const res = await fetch(SITEVERIFY, {
+      method: 'POST',
+      body: new URLSearchParams({ secret, response: token, ...(ip ? { remoteip: ip } : {}) }),
+      signal: AbortSignal.timeout(10000),
+    });
+    const result = await res.json();
+    if (result.success === true && result.hostname === HOSTNAME && result.action === ACTION) return true;
+    console.log('turnstile refused', result['error-codes'], result.hostname, result.action);
+  } catch (err) {
+    console.log('turnstile unreachable', err.name);
+  }
+  return false;
 }
 
 export async function onRequestPost({ request, env }) {
-  const { RESEND_API_KEY, NEWS_SIGNUP_SECRET, RESEND_NEWS_SEGMENT_ID } = env;
-  if (!RESEND_API_KEY || !NEWS_SIGNUP_SECRET || !RESEND_NEWS_SEGMENT_ID) return reply({ error: 'not configured' }, 503);
+  const { RESEND_API_KEY, NEWS_SIGNUP_SECRET, RESEND_NEWS_SEGMENT_ID, TURNSTILE_SECRET_KEY, NEWS_DB } = env;
+  if (!RESEND_API_KEY || !NEWS_SIGNUP_SECRET || !RESEND_NEWS_SEGMENT_ID || !TURNSTILE_SECRET_KEY || !NEWS_DB) {
+    return reply({ error: 'not configured' }, 503);
+  }
 
   let form;
   try {
@@ -45,25 +76,58 @@ export async function onRequestPost({ request, env }) {
   const email = cleanEmail(form.get('email'));
   if (!email) return reply({ error: 'email' }, 400);
 
-  const visitor = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  const sentHere = await count(`ip:${visitor}`);
-  if ((await count(`email:${email}`)) > 0 || sentHere >= PER_VISITOR) return reply({ ok: true });
+  const ip = request.headers.get('CF-Connecting-IP') ?? '';
+  const human = await isHuman(TURNSTILE_SECRET_KEY, String(form.get('cf-turnstile-response') ?? ''), ip);
+  if (!human) return reply({ error: 'check' }, 403);
 
-  const token = await makeToken(NEWS_SIGNUP_SECRET, email, Date.now());
+  // "limit|..." can never be the body of a link token (base64url), so a stored hash is never a valid signature.
+  const emailHash = await hmac(NEWS_SIGNUP_SECRET, `limit|email|${email}`);
+  const ipHash = await hmac(NEWS_SIGNUP_SECRET, `limit|ip|${visitorNet(ip)}`);
+  const now = Date.now();
+  let row;
+  try {
+    const [, reserved] = await NEWS_DB.batch([
+      NEWS_DB.prepare('DELETE FROM news_sends WHERE created_at < ?1').bind(now - KEEP_DAYS * DAY),
+      NEWS_DB.prepare(RESERVE).bind(emailHash, ipHash, now, now - DAY),
+    ]);
+    row = reserved.results[0];
+  } catch (err) {
+    console.log('news limits unavailable', err.message);
+    return reply({ error: 'not configured' }, 503);
+  }
+  if (!row) return reply({ error: 'limit' }, 429);
+  if (!row.sent) return reply({ ok: true });
+
+  const token = await makeToken(NEWS_SIGNUP_SECRET, email, now);
   const link = `${new URL(request.url).origin}/api/news-confirm?t=${token}`;
-  const res = await resend(RESEND_API_KEY, 'POST', '/emails', {
-    from: 'GameSquire <support@squirebuilds.com>',
-    to: email,
-    subject: 'Confirm: GameSquire news',
-    text:
-      'Someone, hopefully you, asked to hear GameSquire news at this address.\n\n' +
-      'Open this link and press the button to confirm. We will write a few times a year, by email or app notification, about new releases and what is new in ' +
-      `GameSquire. Never ads.\n\n${link}\n\n` +
-      'The link works for 7 days. If you did not ask, ignore this email and you will not hear from us again.\n\n' +
-      'Vincent, GameSquire',
-  });
-  if (!res.ok) return reply({ error: 'send' }, 502);
-  await remember(`email:${email}`, 1);
-  await remember(`ip:${visitor}`, sentHere + 1);
-  return reply({ ok: true });
+  let status = 0;
+  try {
+    const res = await resend(
+      RESEND_API_KEY,
+      'POST',
+      '/emails',
+      {
+        from: 'GameSquire <support@squirebuilds.com>',
+        to: email,
+        subject: 'Confirm: GameSquire news',
+        text:
+          'Someone, hopefully you, asked to hear GameSquire news at this address.\n\n' +
+          'Open this link and press the button to confirm. We will write a few times a year, by email or app notification, about new releases and what is new in ' +
+          `GameSquire. Never ads.\n\n${link}\n\n` +
+          'The link works for 7 days. If you did not ask, ignore this email and you will not hear from us again.\n\n' +
+          'Vincent, GameSquire',
+      },
+      // The same key on the helper's retry, so a server error cannot turn one sign-up into two emails.
+      { 'Idempotency-Key': `news-signup/${crypto.randomUUID()}` },
+    );
+    if (res.ok) return reply({ ok: true });
+    status = res.status;
+  } catch (err) {
+    console.log('resend unreachable', err.name);
+  }
+  // Refused (4xx): nothing was sent, so give the slot back. Otherwise it may have gone out: the slot stays counted,
+  // and only the address is freed so the person can try again.
+  const undo = status >= 400 && status < 500 ? 'DELETE FROM news_sends WHERE id = ?1' : "UPDATE news_sends SET email_hash = '' WHERE id = ?1";
+  await NEWS_DB.prepare(undo).bind(row.id).run().catch(() => null);
+  return reply({ error: 'send' }, 502);
 }

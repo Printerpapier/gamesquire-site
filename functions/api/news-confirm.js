@@ -8,7 +8,8 @@
 
 import { readToken, resend } from '../_lib/news.js';
 
-// _headers does not apply to a function's answer: keep this the same as the /* policy there.
+// _headers does not apply to a function's answer: keep this the same as the /* policy there, except
+// challenges.cloudflare.com (the news form's robot check; this page has no such form).
 const CSP =
   "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://e.gamesquire.app; connect-src 'self' https://e.gamesquire.app https://kmuvpaphebpkiueiumzw.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 

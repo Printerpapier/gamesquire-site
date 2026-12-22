@@ -1,32 +1,123 @@
 // Extracted from an inline <script> so gamesquire.app can have a CSP at all.
 // Scripts in files are allowed by 'self'; inline ones would need a hash that
 // breaks on every edit, or 'unsafe-inline', which defeats the point.
-function handleWaitlistSubmit(e) {
-    e.preventDefault();
-    var form = e.target;
-    var toast = document.getElementById('waitlist-toast');
-    // The news list (double opt-in): this only sends a confirmation email. functions/api/news-signup.js.
-    fetch('/api/news-signup', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form),
-    })
+//
+// The news list (double opt-in): this only sends a confirmation email. functions/api/news-signup.js.
+// Cloudflare Turnstile (the robot check) is loaded only once someone touches the form.
+
+// The PUBLIC site key of the Turnstile widget (safe to publish). See docs/news-form-switch-on.md.
+var TURNSTILE_SITE_KEY = 'PASTE_TURNSTILE_SITE_KEY_HERE';
+
+var MESSAGES = {
+  sent: 'Almost there: check your inbox and tap the link to confirm.',
+  wait: 'One moment, checking that you are human. If a box appears, tick it.',
+  check: 'We could not check that you are human. Please try again.',
+  limit: 'No more sign-ups today. Please try again tomorrow.',
+  failed: 'Could not submit right now, please try again.',
+};
+
+function setUpNewsForm(form) {
+  var toast = document.getElementById('waitlist-toast');
+  var configured = TURNSTILE_SITE_KEY.indexOf('PASTE_') !== 0;
+  var loading = false;
+  var widget = null;
+  var token = '';
+  var waiting = false;
+  var sending = false;
+
+  toast.setAttribute('role', 'status');
+
+  function say(key) {
+    toast.textContent = MESSAGES[key];
+    toast.classList.add('show');
+  }
+
+  function fail(key) {
+    if (waiting) say(key);
+    waiting = false;
+    token = '';
+  }
+
+  function render() {
+    var box = document.createElement('div');
+    box.style.flexBasis = '100%';
+    form.appendChild(box);
+    widget = window.turnstile.render(box, {
+      sitekey: TURNSTILE_SITE_KEY,
+      action: 'news',
+      theme: document.documentElement.getAttribute('data-theme') || 'auto',
+      // "flexible" needs 300px.
+      size: form.clientWidth < 300 ? 'compact' : 'flexible',
+      callback: function (value) {
+        token = value;
+        if (waiting) {
+          waiting = false;
+          toast.classList.remove('show');
+          if (form.reportValidity()) send();
+        }
+      },
+      'expired-callback': function () {
+        token = '';
+      },
+      'error-callback': function () {
+        fail('check');
+      },
+    });
+  }
+
+  function load() {
+    if (!configured || loading) return;
+    loading = true;
+    window.onNewsTurnstile = render;
+    var script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onNewsTurnstile';
+    script.async = true;
+    script.onerror = function () {
+      script.remove();
+      loading = false;
+      fail('check');
+    };
+    document.head.appendChild(script);
+  }
+
+  function send() {
+    sending = true;
+    var body = new FormData(form);
+    body.set('cf-turnstile-response', token);
+    token = '';
+    fetch('/api/news-signup', { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
       .then(function (response) {
-        if (!response.ok) throw new Error('submit failed');
-        toast.textContent = 'Almost there: check your inbox and tap the link to confirm.';
-        toast.classList.add('show');
+        if (response.status === 403) return say('check');
+        if (response.status === 429) return say('limit');
+        if (!response.ok) return say('failed');
+        say('sent');
         form.reset();
         if (window.posthog) posthog.capture('waitlist_signup');
       })
       .catch(function () {
-        toast.textContent = 'Could not submit right now, please try again.';
-        toast.classList.add('show');
+        say('failed');
+      })
+      .then(function () {
+        sending = false;
+        // A token works once: get the next one ready.
+        if (widget !== null) window.turnstile.reset(widget);
       });
   }
 
-// Was an inline onsubmit="handleWaitlistSubmit(event)" attribute on the form.
-// Inline handlers are blocked by CSP just like inline <script>, so the form is
-// wired up here instead. This file is deferred, so the DOM is already parsed.
-document.querySelectorAll('form[name="waitlist"]').forEach(function (form) {
-  form.addEventListener('submit', handleWaitlistSubmit);
-});
+  form.addEventListener('focusin', load);
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (sending) return;
+    toast.classList.remove('show');
+    if (configured && !token) {
+      waiting = true;
+      say('wait');
+      load();
+      return;
+    }
+    send();
+  });
+}
+
+// This file is deferred, so the DOM is already parsed. Inline handlers are blocked by the CSP.
+document.querySelectorAll('form[name="waitlist"]').forEach(setUpNewsForm);

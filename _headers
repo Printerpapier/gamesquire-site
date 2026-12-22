@@ -4,7 +4,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://e.gamesquire.app; connect-src 'self' https://e.gamesquire.app https://kmuvpaphebpkiueiumzw.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://e.gamesquire.app https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://e.gamesquire.app https://kmuvpaphebpkiueiumzw.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+# challenges.cloudflare.com (script-src, frame-src) is Cloudflare Turnstile, the robot check on the news form.
+# Every rule that covers a page with that form needs it.
 
 # Apple fetches this to verify universal links and requires JSON. The file has no extension, so
 # Cloudflare would otherwise serve it as text/html and iOS would reject it silently - links would
@@ -25,7 +28,7 @@
 # CSP, and only theirs, also allows images from cf.geekdo-images.com. Everything else is the site-wide line above.
 /how-to-play-*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://cf.geekdo-images.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://e.gamesquire.app; connect-src 'self' https://e.gamesquire.app https://kmuvpaphebpkiueiumzw.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://cf.geekdo-images.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://e.gamesquire.app https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://e.gamesquire.app https://kmuvpaphebpkiueiumzw.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 # The *.pages.dev copies of this site are a full duplicate of the custom domain.
 # Cloudflare noindexes preview deployments on its own but NOT the production

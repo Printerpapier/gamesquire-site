@@ -24,3 +24,8 @@
 # Short links (gamesquire.app/<source>, /<source>/android, /iphone, /more) are NOT here any more: since 16 Nov 2026
 # they are Pages Functions (functions/<source>/*.js, table in functions/_lib/short-links.js) that forward exactly as
 # these lines did and also count the tap in PostHog (board 240). Edit the table there, never add a rule here.
+
+# Working files of this repository, not pages of the site.
+/docs/*         /    302
+/migrations/*   /    302
+/tests/*        /    302
