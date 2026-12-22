@@ -14,6 +14,9 @@
 
 import { cleanEmail, hmac, makeToken, resend } from '../_lib/news.js';
 
+// Never the address the request came in on: the pages.dev copy has the same secrets.
+const SITE = 'https://gamesquire.app';
+
 const DAY = 86400000;
 const TOTAL_PER_DAY = 30;
 const PER_VISITOR_PER_DAY = 3;
@@ -97,14 +100,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return reply({ error: 'not configured' }, 503);
   }
   if (!row) return reply({ error: 'limit' }, 429);
-  if (row.sent) waitUntil(sendConfirmation(env, new URL(request.url).origin, email, now, row.id));
+  if (row.sent) waitUntil(sendConfirmation(env, email, now, row.id));
   return reply({ ok: true });
 }
 
-async function sendConfirmation({ RESEND_API_KEY, NEWS_SIGNUP_SECRET, NEWS_DB }, origin, email, now, rowId) {
+async function sendConfirmation({ RESEND_API_KEY, NEWS_SIGNUP_SECRET, NEWS_DB }, email, now, rowId) {
   try {
     const token = await makeToken(NEWS_SIGNUP_SECRET, email, now);
-    const link = `${origin}/api/news-confirm?t=${token}`;
+    const link = `${SITE}/api/news-confirm?t=${token}`;
     const res = await resend(
       RESEND_API_KEY,
       'POST',
