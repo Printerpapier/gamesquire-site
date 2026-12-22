@@ -6,7 +6,7 @@
 // Cloudflare Turnstile (the robot check) is loaded only once someone touches the form.
 
 // The PUBLIC site key of the Turnstile widget (safe to publish). See docs/news-form-switch-on.md.
-var TURNSTILE_SITE_KEY = 'PASTE_TURNSTILE_SITE_KEY_HERE';
+var TURNSTILE_SITE_KEY = '0x4AAAAAAG8TJxBL3fHX8v1b';
 
 var MESSAGES = {
   sent: 'Almost there: check your inbox and tap the link to confirm. No email after 10 minutes? Look in spam or try again later.',
