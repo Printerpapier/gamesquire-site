@@ -39,8 +39,9 @@ export async function makeToken(secret, email, askedAt) {
 
 // Returns { email, askedAt } or null for a forged, broken or expired link.
 export async function readToken(secret, token) {
-  const [body, sig] = String(token ?? '').split('.');
-  if (!body || !sig) return null;
+  const parts = /^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(String(token ?? ''));
+  if (!parts) return null;
+  const [, body, sig] = parts;
   const expected = await hmac(secret, body);
   if (expected.length !== sig.length) return null;
   let diff = 0;

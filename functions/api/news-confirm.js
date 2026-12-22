@@ -8,6 +8,10 @@
 
 import { readToken, resend } from '../_lib/news.js';
 
+// _headers does not apply to a function's answer: keep this the same as the /* policy there.
+const CSP =
+  "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://e.gamesquire.app; connect-src 'self' https://e.gamesquire.app https://kmuvpaphebpkiueiumzw.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+
 function go(request, page) {
   return Response.redirect(`${new URL(request.url).origin}/${page}`, 303);
 }
@@ -20,13 +24,15 @@ export async function onRequestGet({ request, env }) {
   if (!configured(env)) return go(request, 'news-error');
   const raw = new URL(request.url).searchParams.get('t') ?? '';
   if (!(await readToken(env.NEWS_SIGNUP_SECRET, raw))) return go(request, 'news-link');
-  // The token is base64url plus a dot (readToken just verified its signature), so it is safe inside the attribute.
+  // readToken only accepts base64url, a dot and base64url, so the token is safe inside the attribute.
   const page = await env.ASSETS.fetch(new URL('/news-confirm', request.url));
   if (!page.ok) return go(request, 'news-error');
   const html = (await page.text()).replace('__NEWS_TOKEN__', raw);
   return new Response(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
+      'Content-Security-Policy': CSP,
+      'X-Content-Type-Options': 'nosniff',
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex',
       'Referrer-Policy': 'no-referrer',
