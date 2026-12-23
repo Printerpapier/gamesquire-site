@@ -72,6 +72,10 @@ assert.equal(visit('/?utm_source=chatgpt&utm_medium=agent', ['/guides'])[0], SIT
 const [, bare] = visit('/?utm_source=chatgpt.com', ['/guides', PLAY]);
 assert.equal(new URL(bare).searchParams.get('referrer'), 'utm_source=chatgpt.com');
 
+// An outside tag with a part we do not know keeps its source and loses that part.
+assert.equal(visit('/?utm_source=ig&utm_medium=social&utm_content=link_in_bio', ['/guides'])[0], SITE + '/guides?utm_source=ig&utm_medium=social');
+assert.equal(visit('/?utm_source=gemini&utm_medium=other&utm_campaign=other', ['/guides'])[0], SITE + '/guides?utm_source=gemini');
+
 // Every short link we hand out is on the list, whole.
 for (const source of ALL_SOURCES) {
   const q = new URL(targetFor(source, MORE_SOURCES.includes(source) ? 'more' : 'web'), SITE).search;

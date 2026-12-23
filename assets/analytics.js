@@ -46,11 +46,11 @@ document.addEventListener('click', function (e) {
 });
 
 // Our own link tags, and the only ones this site passes on (23 Dec 2026). Fixed words, the same for everybody who taps
-// that link: never anything per person, never the referring website, and nothing is stored in the browser. One is not
-// ours: chatgpt.com, which ChatGPT adds to its own links (Vincent, 23 Dec 2026). ANY NEW TAG
+// that link: never anything per person, never the referring website, and nothing is stored in the browser. Three are
+// not ours: chatgpt.com, gemini and ig (Instagram) add those words to their own links (Vincent, 23 Dec 2026). ANY NEW TAG
 // (a listing, a platform, an app share button, an email) must be added here, or its visitors lose their source.
 var GS_TAGS = {
-  utm_source: /^(reddit|bluesky|x|instagram|tiktok|youtube|linkedin|mastodon|press|bgg|discord|club|tally|alternativeto|indiehackers|saashub|newsletter|app|friend|gift|facebook|website|chatgpt|chatgpt\.com)$/,
+  utm_source: /^(reddit|bluesky|x|instagram|tiktok|youtube|linkedin|mastodon|press|bgg|discord|club|tally|alternativeto|indiehackers|saashub|newsletter|app|friend|gift|facebook|website|chatgpt|chatgpt\.com|gemini|ig)$/,
   utm_medium: /^(social|email|share|social_share|directory|listing|list|invite|agent|post|comment|profile|guide-page)$/,
   utm_campaign: /^(marketing|new_post|reply|outreach|listing|year_tally|tally|gift|profile|play_moment|stats_card|challenge_done|release-\d{1,2}-\d{1,2}-\d{1,2}|year-(december|january|midyear))$/
 };
