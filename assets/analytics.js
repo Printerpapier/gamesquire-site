@@ -45,43 +45,49 @@ document.addEventListener('click', function (e) {
   }
 });
 
-document.addEventListener('DOMContentLoaded', function () {
-  var utmParams = new URLSearchParams();
-  new URLSearchParams(window.location.search).forEach(function (value, key) {
-    if (key.indexOf('utm_') === 0) utmParams.append(key, value);
+// Our own link tags, and the only ones this site passes on (23 Dec 2026). Fixed words, the same for everybody who taps
+// that link: never anything per person, never the referring website, and nothing is stored in the browser. ANY NEW TAG
+// (a listing, a platform, an app share button, an email) must be added here, or its visitors lose their source.
+var GS_TAGS = {
+  utm_source: /^(reddit|bluesky|x|instagram|tiktok|youtube|linkedin|mastodon|press|bgg|discord|club|tally|alternativeto|indiehackers|saashub|newsletter|app|friend|gift)$/,
+  utm_medium: /^(social|email|share|social_share|directory|listing|list|invite)$/,
+  utm_campaign: /^(marketing|new_post|reply|listing|year_tally|tally|gift|profile|play_moment|stats_card|challenge_done|release-\d{1,2}-\d{1,2}-\d{1,2}|year-(december|january|midyear))$/
+};
+function gsOwnTag(search) {
+  var given = new URLSearchParams(search);
+  var tag = new URLSearchParams();
+  Object.keys(GS_TAGS).forEach(function (key) {
+    var value = String(given.get(key) || '').toLowerCase();
+    if (GS_TAGS[key].test(value)) tag.set(key, value);
   });
-  // Remember the tag for the rest of the visit (17 Nov 2026): a tagged short link lands on one page, but the visitor
-  // often taps through to another page before the web-app button, which used to lose the source ("Website, reason
-  // unknown"). A fresh tag replaces an older one; a stored one expires after 30 minutes.
-  var KEY = 'gs_utm';
-  try {
-    if (utmParams.toString()) {
-      sessionStorage.setItem(KEY, JSON.stringify({ q: utmParams.toString(), t: Date.now() }));
-    } else {
-      var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-      if (saved && saved.q && Date.now() - saved.t < 30 * 60 * 1000) utmParams = new URLSearchParams(saved.q);
-    }
-  } catch (e) {}
-  if (!utmParams.toString()) return;
-  document.querySelectorAll('a[href^="https://my.gamesquire.app"]').forEach(function (link) {
-    var url = new URL(link.href);
+  return tag.has('utm_source') ? tag : null;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  // An earlier version kept the tag in this tab for 30 minutes. Clear what it left behind.
+  try { sessionStorage.removeItem('gs_utm'); } catch (e) {}
+  var utmParams = gsOwnTag(window.location.search);
+  if (!utmParams) return;
+  function addTag(url) {
     utmParams.forEach(function (value, key) { if (!url.searchParams.has(key)) url.searchParams.set(key, value); });
-    link.href = url.toString();
+    return url;
+  }
+  // Links to our other pages: a tagged link lands on one page, but the visitor often taps through to another before the
+  // web-app or store button, so the tag goes along in the address.
+  document.querySelectorAll('a[href^="/"]').forEach(function (link) {
+    var url = new URL(link.href);
+    if (url.origin !== window.location.origin) return;
+    link.href = addTag(url).toString();
+  });
+  document.querySelectorAll('a[href^="https://my.gamesquire.app"]').forEach(function (link) {
+    link.href = addTag(new URL(link.href)).toString();
   });
 
   // Store buttons: pass the visit's source on. Google Play carries it in the install referrer
   // (the app reads it after install); the App Store only counts it in App Store Connect (ct/pt).
-  // Values are limited to a-z0-9._- (the app's parser keeps only those). A link that already
-  // carries a referrer or ct is never overwritten.
-  var clean = function (v) {
-    v = String(v || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60);
-    return v;
-  };
-  var src = clean(utmParams.get('utm_source'));
-  if (!src) return;
-  var med = clean(utmParams.get('utm_medium'));
-  var camp = clean(utmParams.get('utm_campaign'));
-  var ref = 'utm_source=' + src + (med ? '&utm_medium=' + med : '') + (camp ? '&utm_campaign=' + camp : '');
+  // A link that already carries a referrer or ct is never overwritten.
+  var src = utmParams.get('utm_source');
+  var ref = utmParams.toString();
   document.querySelectorAll('a[href^="https://play.google.com/"]').forEach(function (link) {
     var url = new URL(link.href);
     if (url.searchParams.has('referrer')) return;
