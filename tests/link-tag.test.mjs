@@ -55,13 +55,16 @@ assert.deepEqual(visit('/?' + tag, fixed), fixed);
 
 // Anything not on our own list goes nowhere; an unknown part is left out.
 const plain = all.map((h) => new URL(h, SITE + '/').href);
-for (const q of ['', '?utm_source=chatgpt.com', '?utm_source=vincent%40example.com', '?utm_medium=social', '?utm_source=constructor', '?gclid=1&fbclid=2']) {
+for (const q of ['', '?utm_source=chatgpt.com.evil.org', '?utm_source=chatgptxcom', '?utm_source=openai', '?utm_source=vincent%40example.com', '?utm_medium=social', '?utm_source=constructor', '?gclid=1&fbclid=2']) {
   const got = visit('/' + q, all); got.splice(2, 1);
   const want = [...plain]; want.splice(2, 1);
   assert.deepEqual(got, want, q);
 }
 assert.equal(visit('/?utm_source=newsletter&utm_medium=email&utm_campaign=release-1-4-1&utm_term=bob&utm_content=u123&id=9', ['/guides'])[0], `${SITE}/guides?utm_source=newsletter&utm_medium=email&utm_campaign=release-1-4-1`);
 assert.equal(visit('/?utm_source=newsletter&utm_campaign=release-1-4-1-u99', ['/guides'])[0], `${SITE}/guides?utm_source=newsletter`);
+
+// ChatGPT's own tag is passed on, and only that one word.
+assert.equal(visit('/?utm_source=chatgpt.com&conversation=secret', ['/guides'])[0], SITE + '/guides?utm_source=chatgpt.com');
 
 // Every short link we hand out is on the list, whole.
 for (const source of ALL_SOURCES) {
