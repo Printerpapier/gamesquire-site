@@ -168,7 +168,7 @@ function page({ title, ogTitle, ogDescription, body }) {
 ${body}
 </div></main>
 <footer><div class="wrap"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="https://squirebuilds.com">Built by Squire Builds</a></div></footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 <script src="/assets/gift.js" defer></script>
 </body>
 </html>`;
