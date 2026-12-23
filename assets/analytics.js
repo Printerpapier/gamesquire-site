@@ -52,7 +52,7 @@ document.addEventListener('click', function (e) {
 var GS_TAGS = {
   utm_source: /^(reddit|bluesky|x|instagram|tiktok|youtube|linkedin|mastodon|press|bgg|discord|club|tally|alternativeto|indiehackers|saashub|newsletter|app|friend|gift|chatgpt\.com)$/,
   utm_medium: /^(social|email|share|social_share|directory|listing|list|invite)$/,
-  utm_campaign: /^(marketing|new_post|reply|listing|year_tally|tally|gift|profile|play_moment|stats_card|challenge_done|release-\d{1,2}-\d{1,2}-\d{1,2}|year-(december|january|midyear))$/
+  utm_campaign: /^(marketing|new_post|reply|outreach|listing|year_tally|tally|gift|profile|play_moment|stats_card|challenge_done|release-\d{1,2}-\d{1,2}-\d{1,2}|year-(december|january|midyear))$/
 };
 function gsOwnTag(search) {
   var given = new URLSearchParams(search);
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // web-app or store button, so the tag goes along in the address.
   document.querySelectorAll('a[href^="/"]').forEach(function (link) {
     var url = new URL(link.href);
-    if (url.origin !== window.location.origin) return;
+    if (url.origin !== window.location.origin || url.pathname.indexOf('/assets/') === 0) return; // pages only, not pictures
     link.href = addTag(url).toString();
   });
   document.querySelectorAll('a[href^="https://my.gamesquire.app"]').forEach(function (link) {

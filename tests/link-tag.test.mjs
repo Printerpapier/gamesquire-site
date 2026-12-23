@@ -46,6 +46,8 @@ assert.equal(new URL(apple).searchParams.get('ct'), 'reddit');
 assert.equal(new URL(apple).searchParams.get('pt'), '129168901');
 assert.deepEqual(others, ['https://x.com/SquireBuilds', 'mailto:support@squirebuilds.com', 'https://example.org/a']);
 
+assert.equal(visit('/?' + tag, ['/assets/a.jpg'])[0], SITE + '/assets/a.jpg');
+
 // A second page passes it on again, also when storage is blocked.
 assert.equal(visit(new URL(guides).pathname + new URL(guides).search, ['https://my.gamesquire.app'], true)[0], `https://my.gamesquire.app/?${tag}`);
 
