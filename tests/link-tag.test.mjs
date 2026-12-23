@@ -55,9 +55,9 @@ assert.equal(visit(new URL(guides).pathname + new URL(guides).search, ['https://
 const fixed = [`https://my.gamesquire.app/?utm_source=google&utm_medium=guide-page&utm_campaign=how-to-play-azul`, `${PLAY}&referrer=utm_source%3Dfriend`, `${APPLE}?ct=how-to-play-azul`];
 assert.deepEqual(visit('/?' + tag, fixed), fixed);
 
-// Anything not on our own list goes nowhere; an unknown part is left out.
+// Only a listed or plain source goes along; an unknown part is left out.
 const plain = all.map((h) => new URL(h, SITE + '/').href);
-for (const q of ['', '?utm_source=chatgpt.com.evil.org', '?utm_source=chatgptxcom', '?utm_source=openai', '?utm_source=vincent%40example.com', '?utm_medium=social', '?utm_source=constructor', '?gclid=1&fbclid=2']) {
+for (const q of ['', '?utm_source=vincent%40example.com', '?utm_medium=social', '?gclid=1&fbclid=2']) {
   const got = visit('/' + q, all); got.splice(2, 1);
   const want = [...plain]; want.splice(2, 1);
   assert.deepEqual(got, want, q);
@@ -75,6 +75,41 @@ assert.equal(new URL(bare).searchParams.get('referrer'), 'utm_source=chatgpt.com
 // An outside tag with a part we do not know keeps its source and loses that part.
 assert.equal(visit('/?utm_source=ig&utm_medium=social&utm_content=link_in_bio', ['/guides'])[0], SITE + '/guides?utm_source=ig&utm_medium=social');
 assert.equal(visit('/?utm_source=gemini&utm_medium=other&utm_campaign=other', ['/guides'])[0], SITE + '/guides?utm_source=gemini');
+
+// A source that is not listed: the app's own test cases (PLAIN_NAME_CASES in its scripts/test-signup-source-parse.mjs).
+const PLAIN_NAME_CASES = [
+  ['pinterest', true],
+  ['newsletter.example', true],
+  ['chatgpt.com.evil', true],
+  ['notchatgpt.com', true],
+  ['google', true],
+  ['boardgame-arena', true],
+  ['top10games', true],
+  ['qq', true],
+  ['vincent@example.com', false],
+  ['vincent%40example.com', false],
+  ['550e8400-e29b-41d4-a716-446655440000', false],
+  ['a50e8400-e29b', false],
+  ['iwar2x9kd83klm4pq', false],
+  ['cj0kcqia', true],
+  ['abc12345', false],
+  ['u-12-34-56-78', false],
+  ['deadbeef12', false],
+  ['xk7f9q2m', false],
+  ['qzxwvtk', false],
+  ['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', false],
+  ['a', false],
+  ['12345', false],
+  ['.hidden', false],
+  ['red!dit', false],
+  ['two words', false],
+  ['', false],
+];
+for (const [name, ok] of PLAIN_NAME_CASES) {
+  const got = visit('/?utm_source=' + encodeURIComponent(name) + '&utm_medium=mystery', ['/guides'])[0];
+  assert.equal(got, SITE + '/guides' + (ok ? '?utm_source=' + name : ''), name);
+}
+assert.equal(visit('/?utm_source=Pinterest&utm_medium=social', ['/guides'])[0], SITE + '/guides?utm_source=pinterest&utm_medium=social');
 
 // Every short link we hand out is on the list, whole.
 for (const source of ALL_SOURCES) {

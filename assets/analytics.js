@@ -45,21 +45,35 @@ document.addEventListener('click', function (e) {
   }
 });
 
-// Our own link tags, and the only ones this site passes on (23 Dec 2026). Fixed words, the same for everybody who taps
-// that link: never anything per person, never the referring website, and nothing is stored in the browser. Three are
-// not ours: chatgpt.com, gemini and ig (Instagram) add those words to their own links (Vincent, 23 Dec 2026). ANY NEW TAG
-// (a listing, a platform, an app share button, an email) must be added here, or its visitors lose their source.
+// The link tags this site passes on (23 Dec 2026): the words below, the same for everybody who taps that link. Three are
+// not ours: chatgpt.com, gemini and ig (Instagram) add those words to their own links. A source that is not listed is
+// passed on under its own name when it reads like a plain site name (gsPlainName; Vincent, 23 Dec 2026); an unlisted
+// medium or campaign is left out. Never the referring website, and nothing is stored in the browser. The app keeps the
+// same list and check (GameSquire repo, src/lib/signup-source-parse.ts): change both together.
 var GS_TAGS = {
   utm_source: /^(reddit|bluesky|x|instagram|tiktok|youtube|linkedin|mastodon|press|bgg|discord|club|tally|alternativeto|indiehackers|saashub|newsletter|app|friend|gift|facebook|website|chatgpt|chatgpt\.com|gemini|ig)$/,
   utm_medium: /^(social|email|share|social_share|directory|listing|list|invite|agent|post|comment|profile|guide-page)$/,
-  utm_campaign: /^(marketing|new_post|reply|outreach|listing|year_tally|tally|gift|profile|play_moment|stats_card|challenge_done|release-\d{1,2}-\d{1,2}-\d{1,2}|year-(december|january|midyear))$/
+  utm_campaign: /^(marketing|new_post|reply|outreach|listing|year_tally|tally|gift|profile|play_moment|stats_card|challenge_done|release-\d{1,2}-\d{1,2}-\d{1,2}|year-(december|january|midyear)|how-to-play-[a-z0-9-]{1,38})$/
 };
+// Copied word for word from the app's isPlainSourceName, together with its test cases.
+function gsPlainName(source) {
+  // 2 to 30 characters, starting with a letter.
+  if (!/^[a-z][a-z0-9._-]{1,29}$/.test(source)) return false;
+  // Long numbers, also when split up (phone and member numbers).
+  if (/\d{5}/.test(source) || source.replace(/\D/g, '').length > 6) return false;
+  // A run of hex characters with a digit in it (ids, hashes, parts of a UUID).
+  if ((source.match(/[a-f0-9]{8,}/g) || []).some(function (run) { return /\d/.test(run); })) return false;
+  // Random codes: letters and digits taking turns, or a long stretch without a vowel.
+  return source.split(/[._-]/).every(function (part) {
+    return (part.match(/[a-z](?=\d)|\d(?=[a-z])/g) || []).length < 3 && !/[bcdfghjklmnpqrstvwxz]{6}/.test(part);
+  });
+}
 function gsOwnTag(search) {
   var given = new URLSearchParams(search);
   var tag = new URLSearchParams();
   Object.keys(GS_TAGS).forEach(function (key) {
     var value = String(given.get(key) || '').toLowerCase();
-    if (GS_TAGS[key].test(value)) tag.set(key, value);
+    if (GS_TAGS[key].test(value) || (key === 'utm_source' && gsPlainName(value))) tag.set(key, value);
   });
   return tag.has('utm_source') ? tag : null;
 }
