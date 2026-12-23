@@ -68,6 +68,10 @@ assert.equal(visit('/?utm_source=newsletter&utm_campaign=release-1-4-1-u99', ['/
 // ChatGPT's own tag is passed on, and only that one word.
 assert.equal(visit('/?utm_source=chatgpt.com&conversation=secret', ['/guides'])[0], SITE + '/guides?utm_source=chatgpt.com');
 
+assert.equal(visit('/?utm_source=chatgpt&utm_medium=agent', ['/guides'])[0], SITE + '/guides?utm_source=chatgpt&utm_medium=agent');
+const [, bare] = visit('/?utm_source=chatgpt.com', ['/guides', PLAY]);
+assert.equal(new URL(bare).searchParams.get('referrer'), 'utm_source=chatgpt.com');
+
 // Every short link we hand out is on the list, whole.
 for (const source of ALL_SOURCES) {
   const q = new URL(targetFor(source, MORE_SOURCES.includes(source) ? 'more' : 'web'), SITE).search;

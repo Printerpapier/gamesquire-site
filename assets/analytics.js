@@ -50,8 +50,8 @@ document.addEventListener('click', function (e) {
 // ours: chatgpt.com, which ChatGPT adds to its own links (Vincent, 23 Dec 2026). ANY NEW TAG
 // (a listing, a platform, an app share button, an email) must be added here, or its visitors lose their source.
 var GS_TAGS = {
-  utm_source: /^(reddit|bluesky|x|instagram|tiktok|youtube|linkedin|mastodon|press|bgg|discord|club|tally|alternativeto|indiehackers|saashub|newsletter|app|friend|gift|chatgpt\.com)$/,
-  utm_medium: /^(social|email|share|social_share|directory|listing|list|invite)$/,
+  utm_source: /^(reddit|bluesky|x|instagram|tiktok|youtube|linkedin|mastodon|press|bgg|discord|club|tally|alternativeto|indiehackers|saashub|newsletter|app|friend|gift|facebook|website|chatgpt|chatgpt\.com)$/,
+  utm_medium: /^(social|email|share|social_share|directory|listing|list|invite|agent|post|comment|profile|guide-page)$/,
   utm_campaign: /^(marketing|new_post|reply|outreach|listing|year_tally|tally|gift|profile|play_moment|stats_card|challenge_done|release-\d{1,2}-\d{1,2}-\d{1,2}|year-(december|january|midyear))$/
 };
 function gsOwnTag(search) {
