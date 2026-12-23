@@ -23,7 +23,6 @@ const SOURCES = {
   instagram: ['instagram', 'social'],
   tiktok: ['tiktok', 'social'],
   youtube: ['youtube', 'social'],
-  facebook: ['facebook', 'social'],
   hello: ['press', 'email'],
   bgg: ['bgg', 'social'],
   discord: ['discord', 'social'],
@@ -36,7 +35,7 @@ const SOURCES = {
 const CAMPAIGNS = { tally: 'year_tally', alternativeto: 'listing' };
 
 /** Sources that also have a /more link (the landing page itself, tagged). Not bgg, discord or club: those never had one. */
-export const MORE_SOURCES = ['reddit', 'bluesky', 'x', 'instagram', 'tiktok', 'youtube', 'facebook', 'hello'];
+export const MORE_SOURCES = ['reddit', 'bluesky', 'x', 'instagram', 'tiktok', 'youtube', 'hello'];
 export const ALL_SOURCES = Object.keys(SOURCES);
 
 /** Where a short link forwards: destination is web, android, iphone or more. */
