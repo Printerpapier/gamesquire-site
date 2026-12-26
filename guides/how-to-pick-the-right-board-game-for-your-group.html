@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <title>How to Choose a Board Game for Your Group Tonight | GameSquire</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="apple-itunes-app" content="app-id=6804383196">
 <meta name="description" content="How to choose a board game for your group: four questions, a table of quick picks and a way to let your phone pick one from your own shelf." />
 <link rel="canonical" href="https://gamesquire.app/guides/how-to-pick-the-right-board-game-for-your-group">
 
@@ -123,6 +124,7 @@
     --wood-text-faint: #a3927c;
 
     --gold: #c9962c;
+    --gold-text: #7a560e;
     --on-gold: #241a10;
 
     --bg: #f2ead9;
@@ -159,6 +161,7 @@
       --surface-selected: #3a2c1d;
       --border: rgba(242, 234, 217, 0.14);
       --ink: #f2ead9;
+      --gold-text: #c9962c;
       --ink-secondary: rgba(242, 234, 217, 0.7);
       --ink-tertiary: rgba(242, 234, 217, 0.52);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -179,6 +182,7 @@
     --surface-selected: #3a2c1d;
     --border: rgba(242, 234, 217, 0.14);
     --ink: #f2ead9;
+    --gold-text: #c9962c;
     --ink-secondary: rgba(242, 234, 217, 0.7);
     --ink-tertiary: rgba(242, 234, 217, 0.52);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -275,7 +279,7 @@
     border-radius: 10px;
     border: 1px solid var(--gold);
     background: transparent;
-    color: var(--gold);
+    color: var(--gold-text);
     font-family: 'Work Sans', sans-serif;
     font-size: 0.82rem;
     font-weight: 600;
@@ -383,7 +387,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 20px;
   }
   .eyebrow::before {
@@ -407,7 +411,7 @@
 
   .headline em {
     font-style: normal;
-    color: var(--gold);
+    color: var(--gold-text);
   }
 
   .sub {
@@ -499,6 +503,7 @@
     border: 1px solid var(--gold);
   }
   .store-btn.solid:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  @media (max-width: 700px) { .store-row .store-btn.solid[href^="https://my.gamesquire.app"] { background: transparent; color: var(--banner-text); border-color: var(--gold); } }
   .store-btn:focus-visible { outline: 2px solid var(--banner-text); outline-offset: 2px; }
 
   .store-note {
@@ -536,7 +541,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 12px;
   }
 
@@ -679,12 +684,12 @@
       line-height: 1.55;
     }
   }
-  .price-pill.free strong { color: var(--gold); }
+  .price-pill.free strong { color: var(--gold-text); }
 
   .learn-more { margin: 36px 0 0; font-size: 0.94rem; color: var(--ink-secondary); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
   .learn-more strong { font-family: 'Domine', serif; color: var(--ink); }
   .learn-more a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-  .learn-more a:hover { color: var(--gold); }
+  .learn-more a:hover { color: var(--gold-text); }
 
   .faq-list { display: flex; flex-direction: column; }
   .faq-item {
@@ -746,7 +751,7 @@
     display: none;
     margin-top: 14px;
     font-size: 0.85rem;
-    color: var(--gold);
+    color: var(--gold-text);
     font-weight: 600;
   }
   .toast.show { display: block; }
@@ -767,17 +772,20 @@
   .prose li { margin-bottom: 8px; }
   .prose li strong { color: var(--ink); }
   .prose a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-  .prose a:hover { color: var(--gold); }
+  .prose a:hover { color: var(--gold-text); }
+  .prose a.store-btn { font-weight: 700; }
+  .prose a.store-btn:hover { color: var(--on-gold); }
+  .prose p.store-note { font-size: 0.86rem; line-height: 1.6; margin: 0 0 30px; }
   .article-list { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
   .article-card { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow); }
   .article-card:hover { border-color: var(--gold); }
   .article-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .article-card .title { display: block; font-family: 'Domine', serif; font-weight: 700; font-size: 1.12rem; color: var(--ink); margin-bottom: 6px; }
   .article-card .desc { display: block; color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.6; margin-bottom: 10px; }
-  .article-card .read { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+  .article-card .read { color: var(--gold-text); font-weight: 700; font-size: 0.9rem; }
   .related { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; max-width: 64ch; }
   .related a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.96rem; color: var(--ink); text-underline-offset: 3px; }
-  .related a:hover { color: var(--gold); }
+  .related a:hover { color: var(--gold-text); }
 
   .table-wrap { width: min(872px, calc(100vw - 48px)); overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
   .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -837,6 +845,12 @@
     <div class="wrap">
       <div class="prose">
         <p><strong>To choose a board game, ask four things in this order. How many people are playing? How much time do you have? Is anyone new? What are you in the mood for?</strong> Each answer takes games off the list. What is left is a short list. Still can't decide? GameSquire can <a href="#pick-one">pick one for you</a> from your own shelf.</p>
+        <div class="store-row">
+          <a class="store-btn solid" href="https://apps.apple.com/app/id6804383196" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35-4.68-4.83-3.99-12.19 1.31-12.46 1.35.07 2.29.74 3.08.8.94-.14 1.84-.83 3.14-.72 1.6.13 2.81.78 3.61 1.96-3.16 1.93-2.65 5.9.6 7.19-.62 1.63-1.42 3.24-2.36 3.23zM12.03 7.25c-.15-2.23 1.66-4.09 3.74-4.25.29 2.31-2.12 4.25-3.74 4.25z"/></svg> Download on the App Store</a>
+          <a class="store-btn solid" href="https://play.google.com/store/apps/details?id=com.squirebuilds.tabletracker" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zM13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zM13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg> Get it on Google Play</a>
+          <a class="store-btn solid" href="https://my.gamesquire.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Go to web app</a>
+        </div>
+        <p class="store-note">Free to download. Your account also works on the web. No ads, ever.</p>
 
         <h2>Quick picks by group and time</h2>
         <div class="table-wrap" role="region" aria-label="Quick picks by group and time" tabindex="0">
@@ -981,6 +995,6 @@
 </div>
 
 <script src="/assets/waitlist.js?v=3" defer></script>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>

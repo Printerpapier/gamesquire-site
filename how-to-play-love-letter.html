@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <title>How to play Love Letter: goal and setup | GameSquire</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="apple-itunes-app" content="app-id=6804383196">
 <meta name="description" content="How to play Love Letter: the goal and the setup, for 2 to 4 players and about 20 minutes." />
 <link rel="canonical" href="https://gamesquire.app/how-to-play-love-letter">
 
@@ -47,6 +48,7 @@
     --wood-text-faint: #a3927c;
 
     --gold: #c9962c;
+    --gold-text: #7a560e;
     --on-gold: #241a10;
 
     --bg: #f2ead9;
@@ -83,6 +85,7 @@
       --surface-selected: #3a2c1d;
       --border: rgba(242, 234, 217, 0.14);
       --ink: #f2ead9;
+      --gold-text: #c9962c;
       --ink-secondary: rgba(242, 234, 217, 0.7);
       --ink-tertiary: rgba(242, 234, 217, 0.52);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -103,6 +106,7 @@
     --surface-selected: #3a2c1d;
     --border: rgba(242, 234, 217, 0.14);
     --ink: #f2ead9;
+    --gold-text: #c9962c;
     --ink-secondary: rgba(242, 234, 217, 0.7);
     --ink-tertiary: rgba(242, 234, 217, 0.52);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -199,7 +203,7 @@
     border-radius: 10px;
     border: 1px solid var(--gold);
     background: transparent;
-    color: var(--gold);
+    color: var(--gold-text);
     font-family: 'Work Sans', sans-serif;
     font-size: 0.82rem;
     font-weight: 600;
@@ -307,7 +311,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 20px;
   }
   .eyebrow::before {
@@ -331,7 +335,7 @@
 
   .headline em {
     font-style: normal;
-    color: var(--gold);
+    color: var(--gold-text);
   }
 
   .sub {
@@ -423,6 +427,7 @@
     border: 1px solid var(--gold);
   }
   .store-btn.solid:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  @media (max-width: 700px) { .store-row .store-btn.solid[href^="https://my.gamesquire.app"] { background: transparent; color: var(--banner-text); border-color: var(--gold); } }
   .store-btn:focus-visible { outline: 2px solid var(--banner-text); outline-offset: 2px; }
 
   .store-note {
@@ -460,7 +465,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 12px;
   }
 
@@ -603,12 +608,12 @@
       line-height: 1.55;
     }
   }
-  .price-pill.free strong { color: var(--gold); }
+  .price-pill.free strong { color: var(--gold-text); }
 
   .learn-more { margin: 36px 0 0; font-size: 0.94rem; color: var(--ink-secondary); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
   .learn-more strong { font-family: 'Domine', serif; color: var(--ink); }
   .learn-more a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-  .learn-more a:hover { color: var(--gold); }
+  .learn-more a:hover { color: var(--gold-text); }
 
   .faq-list { display: flex; flex-direction: column; }
   .faq-item {
@@ -670,7 +675,7 @@
     display: none;
     margin-top: 14px;
     font-size: 0.85rem;
-    color: var(--gold);
+    color: var(--gold-text);
     font-weight: 600;
   }
   .toast.show { display: block; }
@@ -691,17 +696,17 @@
   .prose li { margin-bottom: 8px; }
   .prose li strong { color: var(--ink); }
   .prose a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-  .prose a:hover { color: var(--gold); }
+  .prose a:hover { color: var(--gold-text); }
   .article-list { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
   .article-card { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow); }
   .article-card:hover { border-color: var(--gold); }
   .article-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .article-card .title { display: block; font-family: 'Domine', serif; font-weight: 700; font-size: 1.12rem; color: var(--ink); margin-bottom: 6px; }
   .article-card .desc { display: block; color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.6; margin-bottom: 10px; }
-  .article-card .read { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+  .article-card .read { color: var(--gold-text); font-weight: 700; font-size: 0.9rem; }
   .related { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; max-width: 64ch; }
   .related a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.96rem; color: var(--ink); text-underline-offset: 3px; }
-  .related a:hover { color: var(--gold); }
+  .related a:hover { color: var(--gold-text); }
 
 
   .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 18px 0 0; font-size: 0.92rem; color: var(--banner-text-muted); }
@@ -717,10 +722,11 @@
   .game-box h2 { font-family: 'Domine', serif; font-size: 1.3rem; margin: 0 0 10px; color: var(--ink); text-wrap: balance; }
   .game-box p { color: var(--ink-secondary); line-height: 1.65; margin: 0 0 18px; }
   .game-box .store-row { margin-bottom: 0; }
+  .game-box .store-note { margin: 14px 0 0; }
   .game-box .store-btn:focus-visible { outline-color: var(--ink); }
   .more-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 20px; }
   .more-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.96rem; color: var(--ink); text-underline-offset: 3px; }
-  .more-list a:hover { color: var(--gold); }
+  .more-list a:hover { color: var(--gold-text); }
   .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
   .hub-grid a { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); height: 100%; }
   .hub-grid a:hover { border-color: var(--gold); }
@@ -770,12 +776,13 @@
     <div class="wrap">
       <div class="game-box">
       <h2>Get the full Love Letter guide in GameSquire</h2>
-      <p>The step by step guide for Love Letter, from how a turn works to how the game ends, is in the GameSquire app. Step by step guides are part of Knight membership, which is optional.</p>
+      <p>GameSquire is a free app for your board game shelf, your play log and picking what to play tonight. The step by step guide for Love Letter, from how a turn works to how the game ends, is part of Knight membership, a paid extra. Stuck on a rule? Free accounts can ask the Herald, GameSquire's rules assistant, 5 questions a month.</p>
       <div class="store-row">
         <a class="store-btn solid" href="https://apps.apple.com/app/apple-store/id6804383196?pt=129168901&amp;ct=how-to-play-love-letter&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35-4.68-4.83-3.99-12.19 1.31-12.46 1.35.07 2.29.74 3.08.8.94-.14 1.84-.83 3.14-.72 1.6.13 2.81.78 3.61 1.96-3.16 1.93-2.65 5.9.6 7.19-.62 1.63-1.42 3.24-2.36 3.23zM12.03 7.25c-.15-2.23 1.66-4.09 3.74-4.25.29 2.31-2.12 4.25-3.74 4.25z"/></svg> Download on the App Store</a>
         <a class="store-btn solid" href="https://play.google.com/store/apps/details?id=com.squirebuilds.tabletracker&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide-page%26utm_campaign%3Dhow-to-play-love-letter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zM13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zM13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg> Get it on Google Play</a>
         <a class="store-btn solid" href="https://my.gamesquire.app/?utm_source=website&amp;utm_medium=guide-page&amp;utm_campaign=how-to-play-love-letter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Go to web app</a>
       </div>
+      <p class="store-note">Free to download. No ads, ever.</p>
       </div>
     </div>
   </section>
@@ -842,6 +849,6 @@
 </div>
 
 <script src="/assets/waitlist.js?v=3" defer></script>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>

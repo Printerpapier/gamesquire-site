@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <title>GameSquire: Board Game Collection Tracker and Play Log</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="apple-itunes-app" content="app-id=6804383196">
 <meta name="description" content="GameSquire is a board game tracker that ends the what-should-we-play debate. Filter by mood, match with friends. Free on the App Store and Google Play." />
 <link rel="canonical" href="https://gamesquire.app/">
 <meta name="google-site-verification" content="Mc6Qh4XFnSJgFP8l9seakYwFZDTMG0tqeTQXZso9Yk8" />
@@ -177,6 +178,7 @@
     --wood-text-faint: #a3927c;
 
     --gold: #c9962c;
+    --gold-text: #7a560e;
     --on-gold: #241a10;
 
     --bg: #f2ead9;
@@ -217,6 +219,7 @@
       --surface-selected: #3a2c1d;
       --border: rgba(242, 234, 217, 0.14);
       --ink: #f2ead9;
+      --gold-text: #c9962c;
       --ink-secondary: rgba(242, 234, 217, 0.7);
       --ink-tertiary: rgba(242, 234, 217, 0.52);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -237,6 +240,7 @@
     --surface-selected: #3a2c1d;
     --border: rgba(242, 234, 217, 0.14);
     --ink: #f2ead9;
+    --gold-text: #c9962c;
     --ink-secondary: rgba(242, 234, 217, 0.7);
     --ink-tertiary: rgba(242, 234, 217, 0.52);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -333,7 +337,7 @@
     border-radius: 10px;
     border: 1px solid var(--gold);
     background: transparent;
-    color: var(--gold);
+    color: var(--gold-text);
     font-family: 'Work Sans', sans-serif;
     font-size: 0.82rem;
     font-weight: 600;
@@ -436,7 +440,7 @@
 
   @media (max-width: 760px) {
     .hero-flex { flex-direction: column; }
-    .hero-visual { width: min(320px, 74vw); order: -1; margin-bottom: 8px; }
+    .hero-visual { width: min(320px, 74vw); margin-top: 8px; }
     .phone-frame { transform: none; }
   }
 
@@ -448,7 +452,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 20px;
   }
   .eyebrow::before {
@@ -472,7 +476,7 @@
 
   .headline em {
     font-style: normal;
-    color: var(--gold);
+    color: var(--gold-text);
   }
 
   .sub {
@@ -564,6 +568,7 @@
     border: 1px solid var(--gold);
   }
   .store-btn.solid:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  @media (max-width: 700px) { .store-row .store-btn.solid[href^="https://my.gamesquire.app"] { background: transparent; color: var(--banner-text); border-color: var(--gold); } }
   .store-btn:focus-visible { outline: 2px solid var(--banner-text); outline-offset: 2px; }
 
   .store-note {
@@ -601,7 +606,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 12px;
   }
 
@@ -776,7 +781,7 @@
       line-height: 1.55;
     }
   }
-  .price-pill.free strong { color: var(--gold); }
+  .price-pill.free strong { color: var(--gold-text); }
 
   .learn-more { margin: 36px 0 0; font-size: 0.94rem; color: var(--ink-secondary); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
   .learn-more strong { font-family: 'Domine', serif; color: var(--ink); }
@@ -842,7 +847,7 @@
     display: none;
     margin-top: 14px;
     font-size: 0.85rem;
-    color: var(--gold);
+    color: var(--gold-text);
     font-weight: 600;
   }
   .toast.show { display: block; }
@@ -865,16 +870,10 @@
 
     <div class="hero-flex">
       <div class="hero-body">
-        <p class="eyebrow">Now on the App Store and Google Play</p>
+        <p class="eyebrow">Free on the App Store and Google Play</p>
         <h1 class="headline">Find the mood.<br />Pick <em>tonight's</em> game.</h1>
         <p class="sub" style="margin-bottom:12px;font-weight:600">The board game collection tracker and play log for you and your friends.</p>
-        <p class="sub">
-          GameSquire is a board game collection tracker built for game night.
-          Every game night starts with the same debate: what do we actually play?
-          GameSquire ends it. One tap filters your shelf, a friend's or your household's
-          by mood, quick after dinner or something deep for the regulars, so tonight's
-          game picks itself.
-        </p>
+        <p class="sub">GameSquire ends the debate over what to play. One tap filters your shelf, a friend's or your household's by mood.</p>
 
         <div class="store-row">
           <a class="store-btn solid" href="https://apps.apple.com/app/id6804383196" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35-4.68-4.83-3.99-12.19 1.31-12.46 1.35.07 2.29.74 3.08.8.94-.14 1.84-.83 3.14-.72 1.6.13 2.81.78 3.61 1.96-3.16 1.93-2.65 5.9.6 7.19-.62 1.63-1.42 3.24-2.36 3.23zM12.03 7.25c-.15-2.23 1.66-4.09 3.74-4.25.29 2.31-2.12 4.25-3.74 4.25z"/></svg> Download on the App Store</a>
@@ -1119,7 +1118,7 @@
   </div>
 </div>
 
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 <script src="/assets/screens.js" defer></script>
 <script src="/assets/waitlist.js?v=3" defer></script>
 </body>

@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <title>Board Game Play Log App: Log Your Plays | GameSquire</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="apple-itunes-app" content="app-id=6804383196">
 <meta name="description" content="Log board game plays with players, scores and time. Tag friends, track your win rate, and import plays from BoardGameGeek. Free on iPhone, Android and web." />
 <link rel="canonical" href="https://gamesquire.app/board-game-play-log">
 
@@ -84,6 +85,7 @@
     --wood-text-faint: #a3927c;
 
     --gold: #c9962c;
+    --gold-text: #7a560e;
     --on-gold: #241a10;
 
     --bg: #f2ead9;
@@ -119,6 +121,7 @@
       --surface-selected: #3a2c1d;
       --border: rgba(242, 234, 217, 0.14);
       --ink: #f2ead9;
+      --gold-text: #c9962c;
       --ink-secondary: rgba(242, 234, 217, 0.7);
       --ink-tertiary: rgba(242, 234, 217, 0.52);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -139,6 +142,7 @@
     --surface-selected: #3a2c1d;
     --border: rgba(242, 234, 217, 0.14);
     --ink: #f2ead9;
+    --gold-text: #c9962c;
     --ink-secondary: rgba(242, 234, 217, 0.7);
     --ink-tertiary: rgba(242, 234, 217, 0.52);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -233,7 +237,7 @@
     border-radius: 10px;
     border: 1px solid var(--gold);
     background: transparent;
-    color: var(--gold);
+    color: var(--gold-text);
     font-family: 'Work Sans', sans-serif;
     font-size: 0.82rem;
     font-weight: 600;
@@ -341,7 +345,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 20px;
   }
   .eyebrow::before {
@@ -365,7 +369,7 @@
 
   .headline em {
     font-style: normal;
-    color: var(--gold);
+    color: var(--gold-text);
   }
 
   .sub {
@@ -456,6 +460,7 @@
     border: 1px solid var(--gold);
   }
   .store-btn.solid:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  @media (max-width: 700px) { .store-row .store-btn.solid[href^="https://my.gamesquire.app"] { background: transparent; color: var(--banner-text); border-color: var(--gold); } }
   .store-btn:focus-visible { outline: 2px solid var(--banner-text); outline-offset: 2px; }
 
   .store-note {
@@ -491,7 +496,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 12px;
   }
 
@@ -634,7 +639,7 @@
       line-height: 1.55;
     }
   }
-  .price-pill.free strong { color: var(--gold); }
+  .price-pill.free strong { color: var(--gold-text); }
 
   .faq-list { display: flex; flex-direction: column; }
   .faq-item {
@@ -696,7 +701,7 @@
     display: none;
     margin-top: 14px;
     font-size: 0.85rem;
-    color: var(--gold);
+    color: var(--gold-text);
     font-weight: 600;
   }
   .toast.show { display: block; }
@@ -862,6 +867,6 @@
 </div>
 
 <script src="/assets/waitlist.js?v=3" defer></script>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>

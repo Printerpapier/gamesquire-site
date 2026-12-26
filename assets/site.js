@@ -40,3 +40,29 @@
       });
     }
   })();
+
+// Phone visitors: the store that fits the phone comes first and is one tap away.
+(function () {
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+
+  // Android: Google Play leads every row of store buttons.
+  if (android) {
+    document.querySelectorAll('.store-row').forEach(function (row) {
+      var play = row.querySelector('a[href^="https://play.google.com/"]');
+      if (play) row.insertBefore(play, row.firstElementChild);
+    });
+  }
+
+  // Phones only, not the homepage: the header button leads to the phone's store, with the same link (and campaign tag)
+  // as that store's button further down the page. iPads and desktops keep the web app.
+  var iphone = /iPhone|iPod/.test(ua);
+  if (!(iphone || (android && /Mobile/i.test(ua)))) return;
+  if (location.pathname === '/' || location.pathname === '/index.html') return;
+  var header = document.querySelector('.hero-nav .btn-beta');
+  var store = document.querySelector('a.store-btn[href^="https://' + (iphone ? 'apps.apple.com' : 'play.google.com') + '/"]');
+  if (header && store) {
+    header.href = store.getAttribute('href');
+    header.textContent = 'Get the app';
+  }
+})();

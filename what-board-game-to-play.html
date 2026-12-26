@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>What Board Game Should We Play Tonight? | GameSquire</title>
+<title>Board Game Picker: What Should We Play Tonight? | GameSquire</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Filter your board game shelf by mood and see the games you and your friends both own, so tonight's game is easy to choose. Free on iPhone, Android and web." />
+<meta name="apple-itunes-app" content="app-id=6804383196">
+<meta name="description" content="Pick a board game from the games you own. Filter your shelf by players, play time, difficulty or mood and let the app deal one. Free on iPhone, Android and web." />
 <link rel="canonical" href="https://gamesquire.app/what-board-game-to-play">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GameSquire">
 <meta property="og:url" content="https://gamesquire.app/what-board-game-to-play">
 <meta property="og:title" content="Can't Decide What Board Game to Play Tonight?">
-<meta property="og:description" content="Filter your board game shelf by mood and see the games you and your friends both own, so tonight's game is easy to choose. Free on iPhone, Android and web.">
+<meta property="og:description" content="Pick a board game from the games you own. Filter your shelf by players, play time, difficulty or mood and let the app deal one. Free on iPhone, Android and web.">
 <meta property="og:image" content="https://gamesquire.app/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,13 +20,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://gamesquire.app/assets/og-image.jpg">
 <meta name="twitter:title" content="Can't Decide What Board Game to Play Tonight?">
-<meta name="twitter:description" content="Filter your board game shelf by mood and see the games you and your friends both own, so tonight's game is easy to choose. Free on iPhone, Android and web.">
+<meta name="twitter:description" content="Pick a board game from the games you own. Filter your shelf by players, play time, difficulty or mood and let the app deal one. Free on iPhone, Android and web.">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there an app that picks a board game from my own collection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GameSquire is a free board game picker for iPhone, Android and the web. Add your games or import them from BoardGameGeek, filter by number of players, play time, difficulty or mood, tap Pick one and it deals a game from what is left."
+      }
+    },
     {
       "@type": "Question",
       "name": "How does GameSquire know which games are quick or heavy?",
@@ -84,6 +93,7 @@
     --wood-text-faint: #a3927c;
 
     --gold: #c9962c;
+    --gold-text: #7a560e;
     --on-gold: #241a10;
 
     --bg: #f2ead9;
@@ -119,6 +129,7 @@
       --surface-selected: #3a2c1d;
       --border: rgba(242, 234, 217, 0.14);
       --ink: #f2ead9;
+      --gold-text: #c9962c;
       --ink-secondary: rgba(242, 234, 217, 0.7);
       --ink-tertiary: rgba(242, 234, 217, 0.52);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -139,6 +150,7 @@
     --surface-selected: #3a2c1d;
     --border: rgba(242, 234, 217, 0.14);
     --ink: #f2ead9;
+    --gold-text: #c9962c;
     --ink-secondary: rgba(242, 234, 217, 0.7);
     --ink-tertiary: rgba(242, 234, 217, 0.52);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -233,7 +245,7 @@
     border-radius: 10px;
     border: 1px solid var(--gold);
     background: transparent;
-    color: var(--gold);
+    color: var(--gold-text);
     font-family: 'Work Sans', sans-serif;
     font-size: 0.82rem;
     font-weight: 600;
@@ -341,7 +353,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 20px;
   }
   .eyebrow::before {
@@ -365,7 +377,7 @@
 
   .headline em {
     font-style: normal;
-    color: var(--gold);
+    color: var(--gold-text);
   }
 
   .sub {
@@ -456,6 +468,7 @@
     border: 1px solid var(--gold);
   }
   .store-btn.solid:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  @media (max-width: 700px) { .store-row .store-btn.solid[href^="https://my.gamesquire.app"] { background: transparent; color: var(--banner-text); border-color: var(--gold); } }
   .store-btn:focus-visible { outline: 2px solid var(--banner-text); outline-offset: 2px; }
 
   .store-note {
@@ -491,7 +504,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 12px;
   }
 
@@ -634,7 +647,7 @@
       line-height: 1.55;
     }
   }
-  .price-pill.free strong { color: var(--gold); }
+  .price-pill.free strong { color: var(--gold-text); }
 
   .faq-list { display: flex; flex-direction: column; }
   .faq-item {
@@ -696,7 +709,7 @@
     display: none;
     margin-top: 14px;
     font-size: 0.85rem;
-    color: var(--gold);
+    color: var(--gold-text);
     font-weight: 600;
   }
   .toast.show { display: block; }
@@ -800,6 +813,10 @@
       <h2 class="section-title">Questions</h2>
       <div class="faq-list">
       <div class="faq-item">
+        <p class="faq-q">Is there an app that picks a board game from my own collection?</p>
+        <p class="faq-a">Yes. GameSquire is a free board game picker for iPhone, Android and the web. Add your games or import them from BoardGameGeek, filter by number of players, play time, difficulty or mood, tap Pick one and it deals a game from what is left.</p>
+      </div>
+      <div class="faq-item">
         <p class="faq-q">How does GameSquire know which games are quick or heavy?</p>
         <p class="faq-a">It uses each game's data from BoardGameGeek: player counts, play time, weight and category. A game without that data is left out of the moods that need it instead of being guessed at.</p>
       </div>
@@ -871,6 +888,6 @@
 </div>
 
 <script src="/assets/waitlist.js?v=3" defer></script>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
