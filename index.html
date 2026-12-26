@@ -439,8 +439,11 @@
   .mood-badge:focus-visible { outline: 2px solid var(--banner-text); outline-offset: 2px; }
 
   @media (max-width: 760px) {
-    .hero-flex { flex-direction: column; }
-    .hero-visual { width: min(320px, 74vw); margin-top: 8px; }
+    /* Phone order: text and store buttons, then the picture, then the newsletter form. */
+    .hero-flex { flex-direction: column; align-items: stretch; gap: 0; }
+    .hero-body { display: contents; }
+    .hero-visual { order: 1; align-self: center; width: min(320px, 74vw); margin: 44px 0 40px; }
+    .news-block { order: 2; }
     .phone-frame { transform: none; }
   }
 
