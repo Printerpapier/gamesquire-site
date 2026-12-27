@@ -2,25 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Board Game Guides: Organize, Choose and Track | GameSquire</title>
+<title>Board Games Guide: How to Play, Choose and Organize</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="apple-itunes-app" content="app-id=6804383196">
-<meta name="description" content="Short, practical guides on organizing a board game collection, choosing the right game for your group and tracking your plays, from the makers of GameSquire." />
+<meta name="description" content="Learn how to play 20 popular board games, from Catan to Wingspan, choose the right one for your group and organize your collection. Free guides in plain words." />
 <link rel="canonical" href="https://gamesquire.app/guides">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GameSquire">
 <meta property="og:url" content="https://gamesquire.app/guides">
-<meta property="og:title" content="Board Game Guides | GameSquire">
-<meta property="og:description" content="Short, practical guides on organizing a board game collection, choosing the right game for your group and tracking your plays, from the makers of GameSquire.">
+<meta property="og:title" content="Board Games Guide: How to Play, Choose and Organize">
+<meta property="og:description" content="Learn how to play 20 popular board games, from Catan to Wingspan, choose the right one for your group and organize your collection. Free guides in plain words.">
 <meta property="og:image" content="https://gamesquire.app/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GameSquire: find the mood, pick tonight's game. A phone showing a board game shelf filtered by mood.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://gamesquire.app/assets/og-image.jpg">
-<meta name="twitter:title" content="Board Game Guides | GameSquire">
-<meta name="twitter:description" content="Short, practical guides on organizing a board game collection, choosing the right game for your group and tracking your plays, from the makers of GameSquire.">
+<meta name="twitter:title" content="Board Games Guide: How to Play, Choose and Organize">
+<meta name="twitter:description" content="Learn how to play 20 popular board games, from Catan to Wingspan, choose the right one for your group and organize your collection. Free guides in plain words.">
 
 
 
@@ -697,6 +697,15 @@
   .related a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.96rem; color: var(--ink); text-underline-offset: 3px; }
   .related a:hover { color: var(--gold-text); }
 
+  /* Direct links to the how-to-play pages, under their card on /guides */
+  .game-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .game-links a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-size: 15px; font-weight: 500; text-decoration: none;
+  }
+  .game-links a:hover { background: var(--surface-selected); }
+  .game-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 </style>
 <script src="/assets/analytics.js?v=2" defer></script>
 </head>
@@ -713,8 +722,8 @@
     </div>
     <p class="crumb"><a href="/">GameSquire</a> / Guides</p>
     <p class="eyebrow">GameSquire</p>
-    <h1 class="headline">Guides for your board game shelf</h1>
-    <p class="sub">Short, practical reads on organizing a board game collection, choosing the right game for the night ahead, and getting more out of the games you already own. Written by the people building GameSquire.</p>
+    <h1 class="headline">Board games guide: how to play, choose and organize</h1>
+    <p class="sub">Learn how to play 20 popular board games, choose the right one for tonight and organize your collection. Written in plain words by the people building GameSquire.</p>
   </div>
 </div>
 
@@ -722,6 +731,33 @@
   <section>
     <div class="wrap">
       <div class="article-list">
+        <a class="article-card" href="/how-to-play">
+          <span class="title">How to Play Popular Board Games: Goal and Setup</span>
+          <span class="desc">The goal and the setup for 20 popular games, in plain words, from Catan to Wingspan.</span>
+          <span class="read">See the games &rarr;</span>
+        </a>
+        <div class="game-links">
+          <a href="/how-to-play-7-wonders-duel">7 Wonders Duel</a>
+          <a href="/how-to-play-azul">Azul</a>
+          <a href="/how-to-play-carcassonne">Carcassonne</a>
+          <a href="/how-to-play-cascadia">Cascadia</a>
+          <a href="/how-to-play-catan">Catan</a>
+          <a href="/how-to-play-codenames">Codenames</a>
+          <a href="/how-to-play-everdell">Everdell</a>
+          <a href="/how-to-play-forbidden-island">Forbidden Island</a>
+          <a href="/how-to-play-jaipur">Jaipur</a>
+          <a href="/how-to-play-king-of-tokyo">King of Tokyo</a>
+          <a href="/how-to-play-kingdomino">Kingdomino</a>
+          <a href="/how-to-play-love-letter">Love Letter</a>
+          <a href="/how-to-play-pandemic">Pandemic</a>
+          <a href="/how-to-play-patchwork">Patchwork</a>
+          <a href="/how-to-play-quacks">Quacks</a>
+          <a href="/how-to-play-splendor">Splendor</a>
+          <a href="/how-to-play-sushi-go">Sushi Go!</a>
+          <a href="/how-to-play-terraforming-mars">Terraforming Mars</a>
+          <a href="/how-to-play-ticket-to-ride">Ticket to Ride</a>
+          <a href="/how-to-play-wingspan">Wingspan</a>
+        </div>
         <a class="article-card" href="/guides/how-to-organize-your-board-game-collection">
           <span class="title">How to Organize Your Board Game Collection in 6 Steps</span>
           <span class="desc">List what you own, arrange the shelf and know where every game is, so more of it gets played.</span>
@@ -741,11 +777,6 @@
           <span class="title">Using GameSquire with BoardGameGeek or BG Stats</span>
           <span class="desc">Bring your games and plays into GameSquire and choose what to play together.</span>
           <span class="read">Read more &rarr;</span>
-        </a>
-        <a class="article-card" href="/how-to-play">
-          <span class="title">How to Play Popular Board Games: Goal and Setup</span>
-          <span class="desc">The goal and the setup for 20 popular games, in plain words, from Catan to Wingspan.</span>
-          <span class="read">See the games &rarr;</span>
         </a>
       </div>
     </div>
