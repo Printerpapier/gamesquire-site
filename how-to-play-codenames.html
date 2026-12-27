@@ -734,6 +734,17 @@
   .hub-grid .desc { display: block; color: var(--ink-secondary); font-size: 0.9rem; }
   .section-h { font-family: 'Domine', serif; font-size: 1.35rem; margin: 0 0 14px; color: var(--ink); }
   .disclaimer { margin: 28px 0 0; font-size: 0.8rem; color: var(--banner-text-faint); }
+  /* video card */
+  .video-card { display: flex; align-items: center; gap: 18px; max-width: 64ch; margin: 0 0 28px; padding: 12px; border: 1px solid var(--gold); border-radius: 14px; color: var(--ink); text-decoration: none; }
+  .video-card .vc-pic { position: relative; flex: 0 0 176px; line-height: 0; }
+  .video-card img { width: 100%; height: auto; border-radius: 8px; }
+  .video-card .vc-pic svg { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .video-card strong { display: block; font-family: 'Domine', serif; font-size: 1.1rem; line-height: 1.35; }
+  .video-card .vc-text span { display: block; margin-top: 4px; font-size: 0.92rem; line-height: 1.5; color: var(--ink-secondary); }
+  .video-card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .video-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  @media (max-width: 480px) { .video-card { gap: 14px; } .video-card .vc-pic { flex-basis: 124px; } .video-card strong { font-size: 1rem; } }
+  /* end video card */
 </style>
 <script src="/assets/analytics.js?v=2" defer></script>
 </head>
@@ -760,6 +771,12 @@
 <main>
   <section>
     <div class="wrap">
+      <!-- video -->
+      <a class="video-card" href="https://www.youtube.com/shorts/DiE1Zi5CZa0" target="_blank" rel="noopener">
+        <span class="vc-pic"><img src="/assets/video-codenames.jpg" alt="" width="640" height="480" decoding="async"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#c9962c" stroke="#241a10" stroke-width="2"/><path d="M19 15l15 9-15 9z" fill="#241a10"/></svg></span>
+        <span class="vc-text"><strong>Watch how to play Codenames</strong><span>39 seconds, on YouTube</span></span>
+      </a>
+      <!-- /video -->
       <div class="prose">
       <img class="game-pic" src="https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__small/img/1iZav_8ZqurrDbvkZA9GcFhB5x0=/fit-in/200x150/filters:strip_icc()/pic8907965.jpg" alt="Codenames box" width="105" height="150" loading="lazy" decoding="async" referrerpolicy="no-referrer">
       <h2>The goal</h2>
