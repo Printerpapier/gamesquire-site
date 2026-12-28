@@ -21,6 +21,10 @@
 # (the app has no /open route before 1.3.0). Android always lands here and taps Open the app.
 /stats/tally    /open-tally    200
 
+# Email link that opens Friends & Activity in the app (release 1.4.1). Works on every app version: the app has had /friends
+# since launch. iPhone opens the app (apple-app-site-association); Android has no intent filter and taps Open the app here.
+/friends    /open-friends    200
+
 # Short links (gamesquire.app/<source>, /<source>/android, /iphone, /more) are NOT here any more: since 16 Nov 2026
 # they are Pages Functions (functions/<source>/*.js, table in functions/_lib/short-links.js) that forward exactly as
 # these lines did and also count the tap in PostHog (board 240). Edit the table there, never add a rule here.

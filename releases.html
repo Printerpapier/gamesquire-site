@@ -28,6 +28,7 @@
     --wood-text: #f2ead9;
     --wood-text-faint: #a3927c;
     --gold: #c9962c;
+    --gold-text: #7a560e;
     --bg: #f2ead9;
     --surface: #fffaf0;
     --border: rgba(36, 26, 16, 0.2);
@@ -49,6 +50,7 @@
       --surface: #2a2016;
       --border: rgba(242, 234, 217, 0.14);
       --ink: #f2ead9;
+      --gold-text: #c9962c;
       --ink-secondary: rgba(242, 234, 217, 0.7);
       --ink-tertiary: rgba(242, 234, 217, 0.52);
       --banner-bg: #1c140c;
@@ -64,6 +66,7 @@
     --surface: #2a2016;
     --border: rgba(242, 234, 217, 0.14);
     --ink: #f2ead9;
+    --gold-text: #c9962c;
     --ink-secondary: rgba(242, 234, 217, 0.7);
     --ink-tertiary: rgba(242, 234, 217, 0.52);
     --banner-bg: #1c140c;
@@ -143,7 +146,7 @@
     margin: 0 0 8px;
   }
   .intro { font-size: 0.95rem; color: var(--ink-secondary); margin: 0 0 44px; max-width: 56ch; }
-  .intro a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+  .intro a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 2px; }
 
   .release { padding: 0 0 8px; margin: 0 0 36px; border-bottom: 1px solid var(--border); }
   .release:last-of-type { border-bottom: 0; }
@@ -156,7 +159,7 @@
   .release-meta { font-size: 0.82rem; color: var(--ink-tertiary); margin: 0 0 14px; }
   .version {
     font-weight: 600;
-    color: var(--gold);
+    color: var(--gold-text);
     font-variant-numeric: tabular-nums;
   }
   .release h3 {
@@ -164,7 +167,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 8px;
   }
   .release ul { margin: 0 0 24px; padding-left: 20px; }
@@ -783,6 +786,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>

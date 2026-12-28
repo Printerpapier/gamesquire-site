@@ -2,24 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Board Game Guides: Organize, Choose and Track | GameSquire</title>
+<title>Board Games Guide: How to Play, Choose and Organize</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Short, practical guides on organizing a board game collection, choosing the right game for your group and tracking your plays, from the makers of GameSquire." />
+<meta name="apple-itunes-app" content="app-id=6804383196">
+<meta name="description" content="Learn how to play 20 popular board games, from Catan to Wingspan, choose the right one for your group and organize your collection. Free guides in plain words." />
 <link rel="canonical" href="https://gamesquire.app/guides">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GameSquire">
 <meta property="og:url" content="https://gamesquire.app/guides">
-<meta property="og:title" content="Board Game Guides | GameSquire">
-<meta property="og:description" content="Short, practical guides on organizing a board game collection, choosing the right game for your group and tracking your plays, from the makers of GameSquire.">
+<meta property="og:title" content="Board Games Guide: How to Play, Choose and Organize">
+<meta property="og:description" content="Learn how to play 20 popular board games, from Catan to Wingspan, choose the right one for your group and organize your collection. Free guides in plain words.">
 <meta property="og:image" content="https://gamesquire.app/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GameSquire: find the mood, pick tonight's game. A phone showing a board game shelf filtered by mood.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://gamesquire.app/assets/og-image.jpg">
-<meta name="twitter:title" content="Board Game Guides | GameSquire">
-<meta name="twitter:description" content="Short, practical guides on organizing a board game collection, choosing the right game for your group and tracking your plays, from the makers of GameSquire.">
+<meta name="twitter:title" content="Board Games Guide: How to Play, Choose and Organize">
+<meta name="twitter:description" content="Learn how to play 20 popular board games, from Catan to Wingspan, choose the right one for your group and organize your collection. Free guides in plain words.">
 
 
 
@@ -37,6 +38,7 @@
     --wood-text-faint: #a3927c;
 
     --gold: #c9962c;
+    --gold-text: #7a560e;
     --on-gold: #241a10;
 
     --bg: #f2ead9;
@@ -73,6 +75,7 @@
       --surface-selected: #3a2c1d;
       --border: rgba(242, 234, 217, 0.14);
       --ink: #f2ead9;
+      --gold-text: #c9962c;
       --ink-secondary: rgba(242, 234, 217, 0.7);
       --ink-tertiary: rgba(242, 234, 217, 0.52);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -93,6 +96,7 @@
     --surface-selected: #3a2c1d;
     --border: rgba(242, 234, 217, 0.14);
     --ink: #f2ead9;
+    --gold-text: #c9962c;
     --ink-secondary: rgba(242, 234, 217, 0.7);
     --ink-tertiary: rgba(242, 234, 217, 0.52);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
@@ -189,7 +193,7 @@
     border-radius: 10px;
     border: 1px solid var(--gold);
     background: transparent;
-    color: var(--gold);
+    color: var(--gold-text);
     font-family: 'Work Sans', sans-serif;
     font-size: 0.82rem;
     font-weight: 600;
@@ -297,7 +301,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 20px;
   }
   .eyebrow::before {
@@ -321,7 +325,7 @@
 
   .headline em {
     font-style: normal;
-    color: var(--gold);
+    color: var(--gold-text);
   }
 
   .sub {
@@ -450,7 +454,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin: 0 0 12px;
   }
 
@@ -593,12 +597,12 @@
       line-height: 1.55;
     }
   }
-  .price-pill.free strong { color: var(--gold); }
+  .price-pill.free strong { color: var(--gold-text); }
 
   .learn-more { margin: 36px 0 0; font-size: 0.94rem; color: var(--ink-secondary); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
   .learn-more strong { font-family: 'Domine', serif; color: var(--ink); }
   .learn-more a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-  .learn-more a:hover { color: var(--gold); }
+  .learn-more a:hover { color: var(--gold-text); }
 
   .faq-list { display: flex; flex-direction: column; }
   .faq-item {
@@ -660,7 +664,7 @@
     display: none;
     margin-top: 14px;
     font-size: 0.85rem;
-    color: var(--gold);
+    color: var(--gold-text);
     font-weight: 600;
   }
   .toast.show { display: block; }
@@ -681,18 +685,27 @@
   .prose li { margin-bottom: 8px; }
   .prose li strong { color: var(--ink); }
   .prose a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-  .prose a:hover { color: var(--gold); }
+  .prose a:hover { color: var(--gold-text); }
   .article-list { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
   .article-card { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow); }
   .article-card:hover { border-color: var(--gold); }
   .article-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .article-card .title { display: block; font-family: 'Domine', serif; font-weight: 700; font-size: 1.12rem; color: var(--ink); margin-bottom: 6px; }
   .article-card .desc { display: block; color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.6; margin-bottom: 10px; }
-  .article-card .read { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+  .article-card .read { color: var(--gold-text); font-weight: 700; font-size: 0.9rem; }
   .related { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; max-width: 64ch; }
   .related a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.96rem; color: var(--ink); text-underline-offset: 3px; }
-  .related a:hover { color: var(--gold); }
+  .related a:hover { color: var(--gold-text); }
 
+  /* Direct links to the how-to-play pages, under their card on /guides */
+  .game-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .game-links a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-size: 15px; font-weight: 500; text-decoration: none;
+  }
+  .game-links a:hover { background: var(--surface-selected); }
+  .game-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 </style>
 <script src="/assets/analytics.js?v=3" defer></script>
 </head>
@@ -709,8 +722,8 @@
     </div>
     <p class="crumb"><a href="/">GameSquire</a> / Guides</p>
     <p class="eyebrow">GameSquire</p>
-    <h1 class="headline">Guides for your board game shelf</h1>
-    <p class="sub">Short, practical reads on organizing a board game collection, choosing the right game for the night ahead, and getting more out of the games you already own. Written by the people building GameSquire.</p>
+    <h1 class="headline">Board games guide: how to play, choose and organize</h1>
+    <p class="sub">Learn how to play 20 popular board games, choose the right one for tonight and organize your collection. Written in plain words by the people building GameSquire.</p>
   </div>
 </div>
 
@@ -718,6 +731,33 @@
   <section>
     <div class="wrap">
       <div class="article-list">
+        <a class="article-card" href="/how-to-play">
+          <span class="title">How to Play Popular Board Games: Goal and Setup</span>
+          <span class="desc">The goal and the setup for 20 popular games, in plain words, from Catan to Wingspan.</span>
+          <span class="read">See the games &rarr;</span>
+        </a>
+        <div class="game-links">
+          <a href="/how-to-play-7-wonders-duel">7 Wonders Duel</a>
+          <a href="/how-to-play-azul">Azul</a>
+          <a href="/how-to-play-carcassonne">Carcassonne</a>
+          <a href="/how-to-play-cascadia">Cascadia</a>
+          <a href="/how-to-play-catan">Catan</a>
+          <a href="/how-to-play-codenames">Codenames</a>
+          <a href="/how-to-play-everdell">Everdell</a>
+          <a href="/how-to-play-forbidden-island">Forbidden Island</a>
+          <a href="/how-to-play-jaipur">Jaipur</a>
+          <a href="/how-to-play-king-of-tokyo">King of Tokyo</a>
+          <a href="/how-to-play-kingdomino">Kingdomino</a>
+          <a href="/how-to-play-love-letter">Love Letter</a>
+          <a href="/how-to-play-pandemic">Pandemic</a>
+          <a href="/how-to-play-patchwork">Patchwork</a>
+          <a href="/how-to-play-quacks">Quacks</a>
+          <a href="/how-to-play-splendor">Splendor</a>
+          <a href="/how-to-play-sushi-go">Sushi Go!</a>
+          <a href="/how-to-play-terraforming-mars">Terraforming Mars</a>
+          <a href="/how-to-play-ticket-to-ride">Ticket to Ride</a>
+          <a href="/how-to-play-wingspan">Wingspan</a>
+        </div>
         <a class="article-card" href="/guides/how-to-organize-your-board-game-collection">
           <span class="title">How to Organize Your Board Game Collection in 6 Steps</span>
           <span class="desc">List what you own, arrange the shelf and know where every game is, so more of it gets played.</span>
@@ -729,7 +769,7 @@
           <span class="read">Read the guide &rarr;</span>
         </a>
         <a class="article-card" href="/guides/why-track-your-board-game-plays">
-          <span class="title">Why Track Your Board Game Plays, and How</span>
+          <span class="title">Why Track Your Board Game Plays and How</span>
           <span class="desc">A play log shows which games you really play. That helps you decide what to keep, what to sell and what to buy next.</span>
           <span class="read">Read the guide &rarr;</span>
         </a>
@@ -737,11 +777,6 @@
           <span class="title">Using GameSquire with BoardGameGeek or BG Stats</span>
           <span class="desc">Bring your games and plays into GameSquire and choose what to play together.</span>
           <span class="read">Read more &rarr;</span>
-        </a>
-        <a class="article-card" href="/how-to-play">
-          <span class="title">How to Play Popular Board Games: Goal and Setup</span>
-          <span class="desc">The goal and the setup for 20 popular games, in plain words, from Catan to Wingspan.</span>
-          <span class="read">See the games &rarr;</span>
         </a>
       </div>
     </div>
@@ -788,6 +823,6 @@
 </div>
 
 <script src="/assets/waitlist.js?v=3" defer></script>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>

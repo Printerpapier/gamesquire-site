@@ -16,6 +16,10 @@
           {
             "/": "/stats/tally",
             "comment": "Email link to the Year's Tally that works on EVERY app version (5 Dec 2026): the app has had the stats/tally route, with its year parameter, since 1.0.2, while /open/tally only exists from 1.3.0. Android has no intent filter for this path, so there it opens the fallback page (see _redirects) with an Open the app button."
+          },
+          {
+            "/": "/friends",
+            "comment": "Email link to Friends & Activity (28 Dec 2026). Every app version has the /friends route. Android has no intent filter for it and gets the fallback page (see _redirects)."
           }
         ]
       }
