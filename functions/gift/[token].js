@@ -150,13 +150,13 @@ function page({ title, ogTitle, ogDescription, body }) {
 <meta property="og:site_name" content="GameSquire">
 <meta property="og:title" content="${esc(ogTitle)}">
 <meta property="og:description" content="${esc(ogDescription)}">
-<meta property="og:image" content="https://gamesquire.app/assets/og-image.jpg">
+<meta property="og:image" content="https://gamesquire.app/assets/og-image-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(ogTitle)}">
 <meta name="twitter:description" content="${esc(ogDescription)}">
-<meta name="twitter:image" content="https://gamesquire.app/assets/og-image.jpg">
+<meta name="twitter:image" content="https://gamesquire.app/assets/og-image-2.jpg">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap">
