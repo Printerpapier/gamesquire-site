@@ -1,5 +1,5 @@
 // Short links handed out by MarketingOutreach drafts and by Vincent (gamesquire.app/<source>, plus /android, /iphone and
-// /more for six of them). ONE table here is the single source of truth for where each path forwards. It replaced the
+// /more for most of them). ONE table here is the single source of truth for where each path forwards. It replaced the
 // matching lines of _redirects (16 Nov 2026, board 240) so that every tap can also be counted. The targets are
 // byte-identical to the old _redirects lines (scripts/compare-short-links.mjs checks it against production).
 //
@@ -23,6 +23,8 @@ const SOURCES = {
   instagram: ['instagram', 'social'],
   tiktok: ['tiktok', 'social'],
   youtube: ['youtube', 'social'],
+  threads: ['threads', 'social'],
+  facebook: ['facebook', 'social'],
   hello: ['press', 'email'],
   bgg: ['bgg', 'social'],
   discord: ['discord', 'social'],
@@ -38,7 +40,7 @@ const CAMPAIGNS = { tally: 'year_tally', alternativeto: 'listing' };
 const LANDING = { tally: '/board-game-year-in-review' };
 
 /** Sources that also have a /more link (the landing page itself, tagged). Not bgg, discord or club: those never had one. */
-export const MORE_SOURCES = ['reddit', 'bluesky', 'x', 'instagram', 'tiktok', 'youtube', 'hello'];
+export const MORE_SOURCES = ['reddit', 'bluesky', 'x', 'instagram', 'tiktok', 'youtube', 'threads', 'facebook', 'hello'];
 export const ALL_SOURCES = Object.keys(SOURCES);
 
 /** Where a short link forwards: destination is web, android, iphone or more. */
